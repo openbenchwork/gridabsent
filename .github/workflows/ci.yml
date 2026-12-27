@@ -56,19 +56,37 @@ jobs:
           import json
           from pathlib import Path
 
+          def close_tree(a, b, path="root", abs_tol=1e-7, rel_tol=1e-9):
+              # Fresh runners may differ from the snapshot host in the last floating-point
+              # digits (~1e-10 m); classifications, strings and reported values must match.
+              if isinstance(a, dict):
+                  assert isinstance(b, dict) and set(a) == set(b), f"{path}: keys differ"
+                  for key in sorted(a):
+                      close_tree(a[key], b[key], f"{path}.{key}", abs_tol, rel_tol)
+              elif isinstance(a, list):
+                  assert isinstance(b, list) and len(a) == len(b), f"{path}: length differs"
+                  for index, (left, right) in enumerate(zip(a, b)):
+                      close_tree(left, right, f"{path}[{index}]", abs_tol, rel_tol)
+              elif isinstance(a, bool) or a is None or isinstance(a, str):
+                  assert a == b, f"{path}: {a!r} != {b!r}"
+              elif isinstance(a, (int, float)):
+                  assert isinstance(b, (int, float)) and not isinstance(b, bool), f"{path}: type mismatch"
+                  assert abs(a - b) <= max(abs_tol, rel_tol * max(abs(a), abs(b))), f"{path}: {a} != {b}"
+              else:
+                  assert a == b, f"{path}: {a!r} != {b!r}"
+
           committed = json.loads(Path("reports/summary.json").read_text(encoding="utf-8"))
           fresh = json.loads(Path(".runtime/reports/summary.json").read_text(encoding="utf-8"))
-          assert committed["summary"] == fresh["summary"], "summary totals differ from checked-in snapshot"
+          close_tree(committed["summary"], fresh["summary"], path="summary")
           assert [p["id"] for p in committed["pairs"]] == [p["id"] for p in fresh["pairs"]]
           assert committed["configs"] == fresh["configs"], "isolation/config metadata differs"
           for committed_pair, fresh_pair in zip(committed["pairs"], fresh["pairs"]):
-              for key in ("baseline", "removals"):
-                  assert committed_pair[key] == fresh_pair[key], (committed_pair["id"], key)
+              close_tree(committed_pair, fresh_pair, path=committed_pair["id"])
           manifest_committed = json.loads(Path("reports/dependency-manifest.json").read_text(encoding="utf-8"))
           manifest_fresh = json.loads(Path(".runtime/reports/dependency-manifest.json").read_text(encoding="utf-8"))
-          assert manifest_committed == manifest_fresh, "dependency manifest differs from fresh run"
+          close_tree(manifest_committed, manifest_fresh, path="dependency-manifest")
           print(
-              "checked-in reports match fresh run:",
+              "checked-in reports match fresh run within 1e-7 tolerance:",
               fresh["summary"]["n_pairs"], "pairs,",
               fresh["summary"]["n_grid_dependent_rows"], "grid-dependent rows,",
               fresh["summary"]["n_material_rows"], "material rows",

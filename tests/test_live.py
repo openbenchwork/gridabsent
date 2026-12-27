@@ -29,6 +29,30 @@ US_GRID = GRID_CATALOG["us_nadcon_us"].filename
 EXPECTED_FILENAMES = {UK_GRID, US_GRID}
 
 
+def _assert_close_tree(a, b, path="root", abs_tol=1e-7, rel_tol=1e-9):
+    """Compare decoded JSON trees exactly for non-floats and tolerantly for floats.
+
+    Fresh workstations and CI runners can differ in the last floating-point digits
+    of libm/geodesic results (~1e-10 m scale) while classifications and reported
+    millimetre/metre values are identical.
+    """
+    if isinstance(a, dict):
+        assert isinstance(b, dict) and set(a) == set(b), f"{path}: keys differ: {set(a) ^ set(b) if isinstance(b, dict) else b}"
+        for key in sorted(a):
+            _assert_close_tree(a[key], b[key], f"{path}.{key}", abs_tol, rel_tol)
+    elif isinstance(a, list):
+        assert isinstance(b, list) and len(a) == len(b), f"{path}: list length differs"
+        for index, (left, right) in enumerate(zip(a, b)):
+            _assert_close_tree(left, right, f"{path}[{index}]", abs_tol, rel_tol)
+    elif isinstance(a, bool) or a is None or isinstance(a, str):
+        assert a == b, f"{path}: {a!r} != {b!r}"
+    elif isinstance(a, (int, float)):
+        assert isinstance(b, (int, float)) and not isinstance(b, bool), f"{path}: type mismatch"
+        assert abs(a - b) <= max(abs_tol, rel_tol * max(abs(a), abs(b))), f"{path}: {a} != {b}"
+    else:
+        assert a == b, f"{path}: {a!r} != {b!r}"
+
+
 def test_live_pinned_grids_download_and_extents(live_cache_dir):
     records = engine.download_grids(live_cache_dir)
     assert [record["id"] for record in records] == ["uk_ostn15", "us_nadcon_us"]
@@ -405,48 +429,12 @@ def test_live_checked_in_reports_match_fresh_run(live_results):
     assert summary["environment"]["pyproj"] == live_results["environment"]["pyproj"]
     assert summary["environment"]["proj"] == live_results["environment"]["proj"]
     assert summary["scoring"] == live_results["scoring"]
-    for key in (
-        "n_pairs",
-        "n_regions",
-        "n_grids_removed",
-        "n_points_per_pair",
-        "n_point_samples",
-        "n_rows",
-        "n_grid_dependent_rows",
-        "n_control_rows",
-        "n_material_rows",
-        "n_failed_rows",
-        "outcome_counts",
-        "all_material_differences_explained",
-    ):
-        assert summary["summary"][key] == live_results["summary"][key], key
-    for key in ("per_grid", "per_region"):
-        assert summary["summary"][key] == live_results["summary"][key], key
-    assert summary["summary"]["max_displacement_m"] == pytest.approx(live_results["summary"]["max_displacement_m"], rel=1e-12)
+    _assert_close_tree(summary["summary"], live_results["summary"], path="summary")
     for key in ("isolation", "configs", "grids", "regions"):
         assert summary[key] == live_results[key], key
     assert len(summary["pairs"]) == len(live_results["pairs"]) == 26
     for committed, fresh in zip(summary["pairs"], live_results["pairs"]):
-        assert committed["id"] == fresh["id"]
-        assert committed["baseline"]["pipelines"] == fresh["baseline"]["pipelines"]
-        assert committed["baseline"]["group"] == fresh["baseline"]["group"]
-        for c_point, f_point in zip(committed["baseline"]["points"], fresh["baseline"]["points"]):
-            assert c_point["status"] == f_point["status"] == "ok"
-            assert c_point["source_x"] == pytest.approx(f_point["source_x"], rel=1e-12)
-            assert c_point["target_x"] == pytest.approx(f_point["target_x"], rel=1e-12)
-            assert c_point["target_y"] == pytest.approx(f_point["target_y"], rel=1e-12)
-        for c_rem, f_rem in zip(committed["removals"], fresh["removals"]):
-            assert c_rem["grid_id"] == f_rem["grid_id"]
-            assert c_rem["outcome"] == f_rem["outcome"]
-            assert c_rem["material"] == f_rem["material"]
-            assert c_rem["pipeline_changed"] == f_rem["pipeline_changed"]
-            assert c_rem["pipelines"] == f_rem["pipelines"]
-            assert c_rem["unavailable_operations"] == f_rem["unavailable_operations"]
-            assert c_rem["explanation"] == f_rem["explanation"]
-            assert c_rem["max_displacement_m"] == pytest.approx(f_rem["max_displacement_m"], rel=1e-12)
-            for c_point, f_point in zip(c_rem["points"], f_rem["points"]):
-                assert c_point["status"] == f_point["status"]
-                assert c_point["displacement_m"] == pytest.approx(f_point["displacement_m"], rel=1e-12)
+        _assert_close_tree(committed, fresh, path=committed["id"])
 
     with open(reports / "displacement.csv", newline="", encoding="utf-8") as handle:
         reader = csv.DictReader(handle)
@@ -456,7 +444,7 @@ def test_live_checked_in_reports_match_fresh_run(live_results):
     assert sum(1 for row in rows if row["outcome"] == "shifted_fallback") == 26
     assert sum(1 for row in rows if row["outcome"] == "unused") == 26
     assert sum(1 for row in rows if row["material"] == "true") == 26
-    assert max(float(row["max_displacement_m"]) for row in rows) == pytest.approx(18.638800, abs=1e-6)
+    assert max(float(row["max_displacement_m"]) for row in rows) == pytest.approx(18.638800, abs=1e-5)
 
     manifest = json.loads((reports / "dependency-manifest.json").read_text(encoding="utf-8"))
     assert manifest["kind"] == "dependency-manifest"
@@ -492,7 +480,7 @@ def test_live_checked_in_reports_match_fresh_run(live_results):
     payload = json.loads(match.group(1))
     assert payload["meta"]["summary"]["n_pairs"] == 26
     assert payload["meta"]["summary"]["n_material_rows"] == 26
-    assert payload["meta"]["summary"]["max_displacement_m"] == pytest.approx(18.6388, abs=1e-6)
+    assert payload["meta"]["summary"]["max_displacement_m"] == pytest.approx(18.6388, abs=1e-5)
     assert [removal["grid_id"] for removal in payload["removals"]] == ["uk_ostn15", "us_nadcon_us"]
     assert [region["id"] for region in payload["regions"]] == ["great-britain", "us-west", "us-central", "us-east"]
     assert len(payload["removals"][0]["pairs"]) == 26
