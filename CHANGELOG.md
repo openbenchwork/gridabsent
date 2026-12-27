@@ -46,16 +46,32 @@ checked-in evidence.
   - documented nuances: baseline `best_available=False` for 17/26 pairs (no NADCON5
     rasters in pyproj wheel), point-dependent fallback Helmert choice in 4 US pairs,
     and no named unavailable operation for `us-nad27-to-nad83-2011`.
-- **Tests**: 95 offline cases (sampling, scenarios, classification, manifest,
-  reports/HTML, grid integrity/TIFF/isolation, CLI) and 10 live tests (pinned
-  downloads/extents, scan, full sensitivity, isolation probes, exact reference
-  values, no-network experiment, deterministic rerun, checked-in reports vs fresh
-  run, CLI end-to-end with gate exit codes).
-- **CI** (`.github/workflows/ci.yml`): `offline` (ruff, offline tests, `uv build`)
-  and `live` (download pinned grids, live tests, regenerate and compare key totals)
-  jobs on `ubuntu-latest`.
-- **Documentation**: `README.md`, `AGENTS.md`, `docs/methodology.md`,
-  `reports/findings.md`, Apache-2.0 `LICENSE`, `uv.lock`, `pyproject.toml`.
+- **Tests**: 107 offline cases (sampling, scenarios, classification, manifest,
+  reports/HTML, grid integrity/TIFF/isolation, CLI, gate criteria/signature/
+  kill-rule logic and checked-in `gate.json` consistency) and 11 live tests
+  (pinned downloads/extents, scan, full sensitivity, isolation probes, exact
+  reference values, no-network experiment, deterministic rerun, checked-in
+  reports and gate evidence vs fresh run, CLI end-to-end with gate exit codes).
+- **CI** (`.github/workflows/ci.yml`): `offline` (ruff, 107 offline tests,
+  `uv build`) and `live` (download pinned grids, 11 live tests, gate check with
+  two fresh Docker builds + `reports/gate.json` freshness diff, regenerate and
+  compare key totals) jobs on `ubuntu-latest`.
+- **Pre-registered gate** (GATE_PROTOCOL.md v2): `GATE.md` with local success
+  criteria S1–S4 and kill criteria K1–K3 (no external adoption/maintainer
+  clauses); `experiments/check_gate.py` + `src/gridabsent/gate.py` compute
+  `reports/gate.json` from real execution (two independent `docker build --no-cache`
+  builds of digest-pinned `docker/Dockerfile`, full experiment run twice under
+  `docker run --network none` with cache mounted read-only, tooling scan inside
+  the container, checked-in evidence comparison). Gate result: **`gate_passed:
+  true`** (S1 26 pairs/4 regions/208 baseline points; S2 26 finite material
+  configurations 1.835–18.639 m; S3 26/26 material rows explained, 0 unexplained;
+  S4 52/52 rows identical across both fresh container builds and checked-in
+  summary, signature `2aa0023e…d60f1e`; K1–K3 not triggered). CI live job reruns
+  the gate check and verifies `git diff --exit-code -- reports/gate.json`.
+- **Documentation**: `README.md` (with gate result table), `AGENTS.md`,
+  `CHANGELOG.md`, `GATE.md`, `docs/methodology.md`, `reports/findings.md`,
+  Apache-2.0 `LICENSE`, `docker/Dockerfile`, `.dockerignore`, `uv.lock`,
+  `pyproject.toml`.
 
 ### Known limitations
 
@@ -63,6 +79,8 @@ checked-in evidence.
   absolute surveying accuracy; baseline lacks higher-priority NADCON5 grids.
 - Bounded scope: 2 grids, 26 CRS pairs, 4 regions, 8 points/pair, PROJ 9.8.1 /
   pyproj 3.8.0; sampling is not land-masked; 2D metric only.
-- No PyPI publication, Docker image or upstream issue/PR filing in this release.
+- No PyPI publication, no registry-published Docker image (the repo only carries
+  `docker/Dockerfile` for gate container builds) and no upstream issue/PR filing
+  in this release.
 
 [0.1.0]: https://github.com/openbenchwork/gridabsent/releases/tag/v0.1.0

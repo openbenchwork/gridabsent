@@ -1,0 +1,12 @@
+.git
+.runtime
+.venv
+.pytest_cache
+.ruff_cache
+dist
+build
+reports
+tests
+docs
+*.md
+*.egg-info

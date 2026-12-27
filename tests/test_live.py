@@ -486,6 +486,41 @@ def test_live_checked_in_reports_match_fresh_run(live_results):
     assert len(payload["removals"][0]["pairs"]) == 26
 
 
+def test_live_gate_evidence_matches_fresh_run(live_results):
+    from gridabsent.gate import (
+        CRITERIA_IDS,
+        criterion_s1,
+        criterion_s2,
+        criterion_s3,
+        kill_k1,
+        kill_k3,
+        signature_sha256,
+    )
+    from gridabsent.grids import GRID_CATALOG as CATALOG
+
+    gate = json.loads((ROOT / "reports" / "gate.json").read_text(encoding="utf-8"))
+    by_id = {item["id"]: item for item in gate["criteria"]}
+    for recomputed in (criterion_s1(live_results), criterion_s2(live_results), criterion_s3(live_results)):
+        assert by_id[recomputed["id"]]["observed"] == recomputed["observed"], recomputed["id"]
+        assert by_id[recomputed["id"]]["passed"] == recomputed["passed"], recomputed["id"]
+        assert recomputed["passed"] is True
+    s4 = by_id[CRITERIA_IDS[3]]["observed"]
+    fresh_signature = signature_sha256(live_results)
+    assert s4["checked_in_signature_sha256"] == fresh_signature
+    assert s4["run_a_signature_sha256"] == fresh_signature
+    assert s4["run_b_signature_sha256"] == fresh_signature
+    assert s4["fresh_build_classifications_identical"] is True
+    assert s4["checked_in_matches_fresh_build"] is True
+    kills = {item["id"]: item for item in gate["kill_criteria"]}
+    assert kills["K1_explicit_errors_dominate"]["observed"] == kill_k1(live_results)["observed"]
+    assert kills["K3_licensing_or_isolation_blocks"]["observed"] == kill_k3(
+        live_results, len(CATALOG), len(CATALOG)
+    )["observed"]
+    assert gate["all_success_passed"] is True
+    assert gate["kill_triggered"] is False
+    assert gate["gate_passed"] is True
+
+
 def test_live_cli_end_to_end_with_gate(live_cache_dir, tmp_path, capsys):
     runtime = tmp_path / "cli-runtime"
     scan_out = tmp_path / "scan.json"

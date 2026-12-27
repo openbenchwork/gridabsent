@@ -11,7 +11,7 @@ We evaluated **26 CRS pairs across 4 regions** (Great Britain, US West, US Centr
 - **0 explicit failures.** Under default `pyproj.Transformer.from_crs(..., always_xy=True)` and `errcheck=True`, PROJ never raised for a missing grid in these configurations. It silently selected a Helmert fallback and returned plausible finite coordinates.
 - **Baseline health:** 208 / 208 points transformed successfully using the expected grid; all 26 sampling projections were pure map projections with no `grids=` parameter; all points lay inside the relevant grid's raster envelope.
 - **Every confirmed difference is explained** by recorded operation metadata: baseline pipeline referenced the removed grid, the post-removal pipeline is a different Helmert pipeline, and for 25 / 26 rows `TransformerGroup.unavailable_operations` additionally names the now-unavailable operation that referenced the removed grid.
-- **Determinism:** rerunning the full experiment in a second runtime directory with freshly built `PROJ_DATA` copies produced identical result JSON on the same host (live test). On a fresh GitHub Actions runner, classifications, pipelines, strings and counts matched the checked-in snapshot exactly, while floats differed in the last digits (~3.5e-10 m on one pair maximum); cross-host snapshot checks therefore compare floats at 1e-7 tolerance.
+- **Determinism:** rerunning the full experiment in a second runtime directory with freshly built `PROJ_DATA` copies produced identical result JSON on the same host (live test). For the pre-registered gate, two independent fresh container builds from the digest-pinned `docker/Dockerfile` ran the full experiment with `--network none` and produced identical canonical classification rows (52/52) matching the checked-in `summary.json` (signature `2aa0023e…d60f1e`). On a fresh GitHub Actions runner, classifications, pipelines, strings and counts matched the checked-in snapshot exactly, while floats differed in the last digits (~3.5e-10 m on one pair maximum); cross-host snapshot checks therefore compare floats at 1e-7 tolerance.
 
 | Grid removed | Region | Pairs | Grid-dependent | Material at 1 m | Failed | Max displacement |
 |---|---|---:|---:|---:|---:|---:|
@@ -19,6 +19,22 @@ We evaluated **26 CRS pairs across 4 regions** (Great Britain, US West, US Centr
 | `us_noaa_conus.tif` | US West | 6 | 6 | 6 | 0 | **8.754 m** |
 | `us_noaa_conus.tif` | US Central | 7 | 7 | 7 | 0 | **11.990 m** |
 | `us_noaa_conus.tif` | US East | 6 | 6 | 6 | 0 | **18.639 m** |
+
+## 1.1 Pre-registered gate result (GATE_PROTOCOL.md v2)
+
+Criteria are pre-registered in `GATE.md` (locally checkable proposal criteria, no external adoption/maintainer clauses). `uv run python experiments/check_gate.py` verifies the grid cache, builds two fresh containers from `docker/Dockerfile` (`docker build --no-cache`, digest-pinned base, `--network none` run, cache mounted read-only), runs the full experiment in each, scans container tooling, and writes `reports/gate.json` from real execution (no hardcoded observed values).
+
+| ID | Threshold | Observed | Result |
+|---|---|---|---|
+| S1 | >=20 pairs, >=4 regions, all baseline points use expected grid | 26 pairs, 4 regions (7 UK / 19 US), 26/26 pairs and 208/208 baseline points via expected grid | PASS |
+| S2 | >=5 finite material configurations > 1.0 m | 26/26 grid-dependent rows finite `shifted_fallback` (1.835–18.639 m), 0 failed, 26 controls `unused` | PASS |
+| S3 | 100% material rows explained, 0 unexplained | 26/26 material rows explained, 0 unexplained, 25/26 with named unavailable operation | PASS |
+| S4 | two fresh container builds identical + match checked-in summary | 2 fresh builds, 52/52 rows matching, identical signature `2aa0023e…d60f1e` across A, B and `summary.json` | PASS |
+| K1 | fraction failed >= 0.8 | 0/26 failed = 0.0 | not triggered |
+| K2 | equivalent prior tooling detected | `projinfo`/`cs2cs`/`gie` absent in pinned container; no matching pyproj API | not triggered |
+| K3 | licensing/isolation failure | 2/2 grids verified, licences documented, isolation probes ok, network disabled, baseline grid use complete | not triggered |
+
+**Gate outcome: `gate_passed: true` (`all_success_passed: true`, `kill_triggered: false`).** CI's live job reruns `check_gate.py` and checks `git diff --exit-code -- reports/gate.json`.
 
 ## 2. What PROJ chose instead
 
@@ -85,7 +101,7 @@ The reports record the full `pipelines` list per row and per point; the CSV join
 - **≥ 20 CRS pairs across four regions:** achieved with 26 genuinely grid-dependent pairs (7 GB, 6 US West, 7 US Central, 6 US East). Candidate pairs that did not load the grid in the baseline (e.g. same-datum `EPSG:4277 → EPSG:27700`, `EPSG:2227 → EPSG:4326`) were tested during design and excluded rather than counted.
 - **≥ 5 configurations returning materially different finite coordinates:** 26 / 26 grid-dependent rows are finite `shifted_fallback` outcomes above the 1.0 m tolerance (1.835–18.639 m). At `--tolerance-m 100` all 26 remain grid-dependent but become non-material and the manifest severity downgrades from `material` to `minor`.
 - **Explain every confirmed difference:** all 26 material rows carry baseline pipeline, after-removal pipeline(s), displacement statistics and a generated explanation; 25 / 26 also carry unavailable-operation names. The one exception is documented above.
-- **Identical classifications across two fresh builds:** verified by rerunning the complete experiment in a second runtime directory with fresh PROJ_DATA copies and comparing full JSON on the same host; CI's live job additionally reruns on a fresh runner and compares the result against the checked-in `reports/summary.json` (exact classifications, pipelines, strings and counts; floats within 1e-7 for ~1e-10 m cross-host drift), regenerating into `.runtime/reports`.
+- **Identical classifications across two fresh builds:** met literally by S4 — two independent `docker build --no-cache` containers from the digest-pinned Dockerfile run with `--network none` produce identical classification rows (52/52) matching checked-in `reports/summary.json`. On top of that, an on-host live test reruns in a second fresh PROJ_DATA runtime directory with byte-identical JSON, and CI's live job reruns on a fresh runner and compares against the checked-in snapshot (exact classifications, pipelines, strings and counts; floats within 1e-7 for ~1e-10 m cross-host drift), regenerating into `.runtime/reports`.
 - **Kill criteria not met:** explicit errors were not the norm (0 / 26); existing PROJ tools do not provide the automated per-grid removal + bbox sampling + spatial reporting loop; grid licensing and isolation did not block reproduction.
 
 ## 5. Prior art and honest positioning
@@ -102,7 +118,7 @@ The reports record the full `pipelines` list per row and per point; the CSV join
 - **Pinned, bounded scope.** Two grids, 26 pairs, four regions, 8 points per pair, PROJ 9.8.1 / pyproj 3.8.0 only. Results for other PROJ versions, additional grids (e.g. NADCON5 rasters, OSGM15 height grids, other countries) or other CRSs are not measured.
 - **Sampling is geometric, not geographic.** Points come from deterministic bboxes: 4 jittered interior points + 4 points inset 0.02° from bbox edges; no land mask, coastline or valid-data mask. Near-boundary means near the scenario bbox edge, not arbitrary points along the full GeoTIFF envelope.
 - **Metric simplification.** Distances use 2D geodesic computations on the target ellipsoid after grid-free inverse projection to the target geodetic CRS; no ellipsoidal heights, no 3D transformations, no GRS80/WGS84 distinction.
-- **Isolation scope.** Each configuration is a fresh directory + fresh subprocess with `PROJ_DATA`/`PROJ_LIB` set, `PROJ_NETWORK=OFF`, and an explicit `pyproj.datadir.set_data_dir` + probe. We did not use containers or network namespaces, and we did not build a Docker image or publish to PyPI.
+- **Isolation scope.** Each configuration is a fresh directory + fresh subprocess with `PROJ_DATA`/`PROJ_LIB` set, `PROJ_NETWORK=OFF`, and an explicit `pyproj.datadir.set_data_dir` + probe. Gate checks additionally run the whole experiment inside Docker containers with `--network none` and the cache mounted read-only; standalone CLI runs are not containerized. No image was published to a registry and no PyPI package was published.
 - **One metadata gap.** `us-nad27-to-nad83-2011` lacks a named unavailable operation referencing the removed grid in `TransformerGroup`; its explanation uses the pipeline switch instead (recorded explicitly rather than hidden).
 
 ## 7. Reproduce
@@ -111,8 +127,9 @@ The reports record the full `pipelines` list per row and per point; the CSV join
 uv sync --frozen
 uv run python experiments/run_gridabsent.py --download   # fetch + verify pinned grids, regenerate reports/
 uv run python experiments/run_gridabsent.py              # cache-only rerun (no network)
-uv run pytest -m "not live" -q                           # 95 offline test cases
-uv run pytest -m live -q                                 # 10 live tests (pinned grids, real PROJ)
+uv run pytest -m "not live" -q                           # 107 offline test cases
+uv run pytest -m live -q                                 # 11 live tests (pinned grids, real PROJ, gate evidence)
+uv run python experiments/check_gate.py                   # 2 fresh Docker builds -> reports/gate.json (~25 s)
 ```
 
-Generated artifacts: `reports/summary.json`, `reports/displacement.csv`, `reports/dependency-manifest.json`, `reports/displacement.geojson`, `reports/displacement-map.html` (open the HTML directly in a browser; it is fully offline).
+Generated artifacts: `reports/summary.json`, `reports/displacement.csv`, `reports/dependency-manifest.json`, `reports/displacement.geojson`, `reports/displacement-map.html` (open the HTML directly in a browser; it is fully offline) and `reports/gate.json` (pre-registered gate result).

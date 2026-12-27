@@ -126,19 +126,63 @@ Every row receives a deterministic explanation string built from the evidence:
 
 Exit codes: `report` exits `1` when any row is material at the chosen tolerance (or any failure occurred), `0` when within tolerance (or with `--no-gate`); `sensitivity --gate` applies the same gate; missing/invalid inputs return `2`. The checked-in 1.0 m gate intentionally fails (26 material rows), demonstrating the CI use case: a deployment missing either grid would violate the tolerance. With `--tolerance-m 100` the gate passes (rows remain grid-dependent `shifted_fallback`, material = false; manifest severity becomes `minor`).
 
-## 9. Determinism and validation
+## 9. Pre-registered gate and two fresh container builds
+
+Under the workspace gate protocol, locally checkable success and kill criteria
+from the proposal are pre-registered in `GATE.md` (no external adoption or
+maintainer-acceptance clauses):
+
+- **S1:** >=20 distinct grid-dependent CRS pairs across >=4 regions, all baseline
+  points succeeding via the expected grid.
+- **S2:** >=5 grid-removal configurations (pair × removed grid) with finite
+  coordinates and max displacement > tolerance (1.0 m).
+- **S3:** every material row explained via recorded baseline/post-removal
+  pipelines or explicit failure, zero unexplained rows.
+- **S4:** two independent fresh container builds produce identical classification
+  rows and match checked-in `reports/summary.json`.
+- **K1:** kill if >=80% of grid-dependent rows fail explicitly.
+- **K2:** kill if installed PROJ CLI tools' `--help` or the pyproj API advertises
+  equivalent automated removal/sensitivity/impact reporting.
+- **K3:** kill if grid verification, licence metadata, isolation probes,
+  network-off checks or baseline grid use fail.
+
+`experiments/check_gate.py` (logic in `src/gridabsent/gate.py`) implements the
+check. It verifies the pinned grid cache (size + SHA-256), loads the checked-in
+`reports/summary.json`, then builds **two fresh container images** with
+`docker build --no-cache -f docker/Dockerfile` from the digest-pinned
+`python:3.13-slim` base image (installing `pyproj==3.8.0` and copying `src/`).
+Each image runs the complete sensitivity experiment inside a container with
+`docker run --rm --network none` and the verified cache mounted read-only at
+`/grids`; containers therefore have kernel-level network isolation (no network
+interface) in addition to `PROJ_NETWORK=OFF`. Each container also scans its own
+environment for equivalent prior-art tooling (`projinfo`, `cs2cs`, `gie`,
+pyproj API names). The two result trees are reduced to canonical classification
+rows (pair/CRS identifiers, baseline and post-removal pipelines, outcome,
+materiality, grid dependency, pipeline-change flag, counts, unavailable
+operations, explanation text, point statuses/pipelines, displacements rounded to
+1 mm and coordinates to 1e-6°) so that ~1e-10 m cross-CPU float noise cannot flip
+a classification or rounded value. `reports/gate.json` records per-criterion
+`{id, description, threshold, observed, passed}`, kill criteria
+`{id, description, observed, triggered}`, `all_success_passed`, `kill_triggered`,
+`gate_passed`, signatures and Docker/base-image identifiers; it contains no
+timestamps or host paths and is byte-deterministic across reruns. CI's live job
+runs `check_gate.py` and `git diff --exit-code -- reports/gate.json` to verify
+freshness. Gate result for this snapshot: **passed** (S1–S4 pass, K1–K3 not
+triggered); see `reports/gate.json`.
+
+## 10. Determinism and validation
 
 - Sampling uses SHA-256-seeded `random.Random` and fixed rounding, no time or machine state.
 - Each configuration rebuilds its PROJ_DATA copy from scratch; results contain no absolute paths, timestamps or durations.
 - Reports sort JSON keys and use LF line endings.
-- Offline tests (95 test cases in `tests/` excluding live markers) cover sampling properties, catalogue invariants and grid-free sampling frames, classification/explanation/gate logic, manifest aggregation, report/GeoJSON/HTML generation and determinism, TIFF tag parsing, download cache/verification using fake responses, isolation helpers and CLI error paths.
-- Live tests (10 tests, `pytest -m live`) download/verify the pinned grids, assert TIFF extents, run baseline and full sensitivity experiments, check exact reference PROJ outputs for fixed points, verify isolation probes and grid-free metric conversion, compare two runs in fresh PROJ_DATA copies for byte-identical JSON, check every pair's explanation, verify checked-in reports against a fresh run (exact for classifications, pipelines, counts and strings; floats compared at 1e-7 because a GitHub Actions runner showed ~1e-10 m last-digit drift versus the generation host), confirm no network call happens during an experiment, and exercise the CLI end to end including gate exit codes.
+- Offline tests (107 test cases in `tests/` excluding live markers) cover sampling properties, catalogue invariants and grid-free sampling frames, classification/explanation/gate logic, manifest aggregation, report/GeoJSON/HTML generation and determinism, TIFF tag parsing, download cache/verification using fake responses, isolation helpers, CLI error paths, gate criteria/signature/kill-rule logic and consistency of checked-in `reports/gate.json` with `reports/summary.json`.
+- Live tests (11 tests, `pytest -m live`) download/verify the pinned grids, assert TIFF extents, run baseline and full sensitivity experiments, check exact reference PROJ outputs for fixed points, verify isolation probes and grid-free metric conversion, compare two runs in fresh PROJ_DATA copies for byte-identical JSON, check every pair's explanation, verify checked-in reports and gate evidence against a fresh run (exact for classifications, pipelines, counts and strings; floats compared at 1e-7 because a GitHub Actions runner showed ~1e-10 m last-digit drift versus the generation host), confirm no network call happens during an experiment, and exercise the CLI end to end including gate exit codes.
 
-## 10. Threats to validity and limitations
+## 11. Threats to validity and limitations
 
 - **Baseline relativity.** Displacement measures disagreement with the baseline's chosen operation, not absolute error against survey truth. The baseline is itself a minimal deployment: the pyproj wheel contains no grids, and PROJ 9.8.1's `TransformerGroup` already reports `best_available=False` for 17 of 26 pairs because higher-priority grids (notably `us_noaa_nadcon5_nad27_nad83_1986_conus.tif` and state/regional grids) are absent. A production deployment with those grids would pick different baseline and fallback operations.
 - **Finite fallback dominates; failures were not triggered.** Default pyproj never raised; only `TransformerGroup` warnings/unavailable operations reveal missing grids unless the caller opts into stricter checks. Cases where PROJ would raise an explicit error were not observed in this configuration.
 - **Fallback can be point-dependent.** In four US pairs, PROJ's lazy transformer chose two different fallback Helmert definitions for different points in the same bbox. The CSV/model records all selected pipelines per row and the HTML displays them.
 - **Missing unavailable-op metadata in one pair.** `us-nad27-to-nad83-2011` does not list a grid-referencing unavailable operation, so its explanation relies on the selected-pipeline change and the baseline's missing-grid warning.
 - **Sampling and metric approximations.** Bbox sampling is not land-masked; boundary points are inset from scenario bbox edges rather than derived from grid raster valid-data masks; metric conversion uses the target ellipsoid with no height component (2D transformations only); GRS80/WGS84 ellipsoid mismatch is neglected at millimetre scale.
-- **Pinned scope.** Only PROJ 9.8.1 / pyproj 3.8.0 and two grids were tested. Different PROJ databases choose different operations and fallback parameters. No Docker image or PyPI package was built, and no upstream issues/PRs were filed.
+- **Pinned scope.** Only PROJ 9.8.1 / pyproj 3.8.0 and two grids were tested. Different PROJ databases choose different operations and fallback parameters. Gate checks build ephemeral containers from `docker/Dockerfile` (digest-pinned base image + `pyproj==3.8.0`) but no image is published to a registry; no PyPI package was published and no upstream issues/PRs were filed.

@@ -46,6 +46,13 @@ jobs:
         run: uv run gridabsent download --cache-dir .runtime/real-grids/cache
       - name: Live tests (real PROJ 9.8.1, isolated PROJ_DATA copies)
         run: uv run pytest -m live -q
+      - name: Gate check (two fresh container builds + gate.json freshness)
+        run: |
+          uv run python experiments/check_gate.py \
+            --cache-dir .runtime/real-grids/cache \
+            --runtime-dir .runtime/gate \
+            --reports-dir reports
+          git diff --exit-code -- reports/gate.json
       - name: Regenerate reports from pinned grids and compare snapshot totals
         run: |
           uv run python experiments/run_gridabsent.py \

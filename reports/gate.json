@@ -1,0 +1,215 @@
+{
+  "all_success_passed": true,
+  "check_command": "uv run python experiments/check_gate.py",
+  "criteria": [
+    {
+      "description": "Evaluate at least 20 distinct grid-dependent CRS pairs across at least four geographic regions, with every baseline point succeeding via the expected grid.",
+      "id": "S1_grid_dependent_pairs",
+      "observed": {
+        "n_baseline_points_ok": 208,
+        "n_baseline_points_total": 208,
+        "n_pairs": 26,
+        "n_pairs_using_expected_grid_all_points": 26,
+        "n_regions": 4,
+        "pairs_by_grid": {
+          "uk_ostn15": 7,
+          "us_nadcon_us": 19
+        },
+        "regions": [
+          "great-britain",
+          "us-central",
+          "us-east",
+          "us-west"
+        ]
+      },
+      "passed": true,
+      "threshold": "n_pairs >= 20 AND n_regions >= 4 AND n_pairs_using_expected_grid == n_pairs AND n_pairs_all_points_use_expected_grid == n_pairs"
+    },
+    {
+      "description": "Demonstrate at least five grid-removal configurations (CRS pair x removed grid) returning finite coordinates materially displaced (max displacement > tolerance_m).",
+      "id": "S2_finite_material_shifts",
+      "observed": {
+        "finite_material_pairs": [
+          "gb-osgb36-to-etrs89",
+          "gb-osgb36-to-wgs84",
+          "gb-bng-to-wgs84",
+          "gb-bng-to-etrs89-utm30",
+          "gb-bng-to-webmercator",
+          "gb-wgs84-to-bng",
+          "gb-etrs89-to-osgb36",
+          "us-nad27-to-nad83",
+          "us-nad27-to-wgs84",
+          "us-nad27-utm10-to-wgs84",
+          "us-nad27-utm11-to-nad83-utm11",
+          "us-nad27-ca3-to-nad83-ca3",
+          "us-wgs84-to-nad27",
+          "us-nad27-to-nad83-2011",
+          "us-nad27-utm12-to-nad83-utm12",
+          "us-nad27-utm13-to-nad83-utm13",
+          "us-nad27-utm14-to-wgs84",
+          "us-nad27-tx-central-to-nad83-tx-central",
+          "us-nad27-co-north-to-nad83-co-north",
+          "us-nad83-utm15-to-nad27",
+          "us-nad27-utm16-to-nad83-utm16",
+          "us-nad27-utm17-to-wgs84",
+          "us-nad27-ny-li-to-nad83-ny-li",
+          "us-nad27-fl-east-to-nad83-fl-east",
+          "us-nad27-il-east-to-nad83-il-east",
+          "us-nad27-utm19-to-nad83-utm19"
+        ],
+        "max_configuration_max_displacement_m": 18.639,
+        "min_configuration_max_displacement_m": 1.835,
+        "n_control_rows_unused": 26,
+        "n_failed_rows": 0,
+        "n_finite_material_configurations": 26,
+        "n_grid_dependent_rows": 26,
+        "tolerance_m": 1.0
+      },
+      "passed": true,
+      "threshold": "n_finite_material_configurations >= 5 at stored tolerance_m (1.0 m); finite means n_ok == n_points and n_failed == 0"
+    },
+    {
+      "description": "Explain every confirmed (material) difference through selected-operation metadata or explicit failure, with zero unexplained material rows.",
+      "id": "S3_all_differences_explained",
+      "observed": {
+        "n_material_rows": 26,
+        "n_material_rows_explained": 26,
+        "n_material_rows_with_named_unavailable_operation": 25,
+        "n_unexplained_material_rows": 0,
+        "summary_unexplained_material_rows": 0
+      },
+      "passed": true,
+      "threshold": "n_material_rows > 0 AND n_material_rows_explained == n_material_rows AND n_unexplained_material_rows == 0 AND summary.unexplained_material_rows == []"
+    },
+    {
+      "description": "Reproduce identical classifications across two fresh container builds and against the checked-in reports/summary.json classification signature.",
+      "id": "S4_two_fresh_container_builds",
+      "observed": {
+        "base_image_digest": "python:3.13-slim@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f",
+        "checked_in_matches_fresh_build": true,
+        "checked_in_signature_sha256": "2aa0023eaec5f74354928eed17c6640b6cbdf274c86799eab9a33cee02d60f1e",
+        "container_network_mode": "none",
+        "dockerfile": "docker/Dockerfile",
+        "fresh_build_classifications_identical": true,
+        "n_fresh_container_builds": 2,
+        "n_rows_compared": 52,
+        "n_rows_matching_between_fresh_builds": 52,
+        "run_a_signature_sha256": "2aa0023eaec5f74354928eed17c6640b6cbdf274c86799eab9a33cee02d60f1e",
+        "run_a_summary": {
+          "all_material_differences_explained": true,
+          "max_displacement_m": 18.639,
+          "n_control_rows": 26,
+          "n_failed_rows": 0,
+          "n_grid_dependent_rows": 26,
+          "n_material_rows": 26,
+          "n_pairs": 26,
+          "n_point_samples": 208,
+          "n_points_per_pair": [
+            8
+          ],
+          "n_rows": 52,
+          "outcome_counts": {
+            "failed": 0,
+            "identical": 0,
+            "shifted_fallback": 26,
+            "shifted_same_operation": 0,
+            "unexpected_change": 0,
+            "unused": 26
+          }
+        },
+        "run_b_signature_sha256": "2aa0023eaec5f74354928eed17c6640b6cbdf274c86799eab9a33cee02d60f1e",
+        "run_b_summary": {
+          "all_material_differences_explained": true,
+          "max_displacement_m": 18.639,
+          "n_control_rows": 26,
+          "n_failed_rows": 0,
+          "n_grid_dependent_rows": 26,
+          "n_material_rows": 26,
+          "n_pairs": 26,
+          "n_point_samples": 208,
+          "n_points_per_pair": [
+            8
+          ],
+          "n_rows": 52,
+          "outcome_counts": {
+            "failed": 0,
+            "identical": 0,
+            "shifted_fallback": 26,
+            "shifted_same_operation": 0,
+            "unexpected_change": 0,
+            "unused": 26
+          }
+        }
+      },
+      "passed": true,
+      "threshold": "two independent fresh container builds (docker build --no-cache of docker/Dockerfile, each run with --network none) produce identical classification rows for all pair x removal rows (>= 40 rows), and the checked-in reports/summary.json has the same classification signature"
+    }
+  ],
+  "criteria_source": "GATE.md",
+  "docker": {
+    "base_image_digest": "python:3.13-slim@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f",
+    "dockerfile": "docker/Dockerfile",
+    "n_fresh_builds": 2,
+    "network_mode": "none"
+  },
+  "evidence": {
+    "checked_in_gate": "reports/gate.json",
+    "checked_in_summary": "reports/summary.json",
+    "fresh_container_runs": 2,
+    "grid_files_verified": 2
+  },
+  "gate_passed": true,
+  "kill_criteria": [
+    {
+      "description": "Almost every meaningful missing-grid case simply raises an explicit error under common configurations.",
+      "id": "K1_explicit_errors_dominate",
+      "observed": {
+        "fraction_failed": 0.0,
+        "n_failed_rows": 0,
+        "n_grid_dependent_rows": 26,
+        "threshold_fraction": 0.8
+      },
+      "threshold": "triggered if fraction of grid-dependent rows with outcome == 'failed' is >= 0.8",
+      "triggered": false
+    },
+    {
+      "description": "Existing PROJ tooling provides equivalent automated removal experiments and spatial impact reporting.",
+      "id": "K2_prior_art_equivalent_tooling",
+      "observed": {
+        "equivalent_tooling_detected": false,
+        "proj_cli_equivalent_feature": false,
+        "proj_cli_found": [],
+        "proj_cli_help_pattern_matches": {},
+        "proj_cli_tools_checked": [
+          "projinfo",
+          "cs2cs",
+          "gie"
+        ],
+        "pyproj_equivalent_api": false,
+        "pyproj_equivalent_api_names": [],
+        "scan_environment": "pinned docker/Dockerfile container (python:3.13-slim + pyproj==3.8.0)"
+      },
+      "threshold": "triggered if an installed PROJ CLI tool (projinfo/cs2cs/gie) advertises per-grid removal / sensitivity / impact reporting in --help, or the installed pyproj API exposes such a function (scan in pinned container)",
+      "triggered": false
+    },
+    {
+      "description": "Grid licensing or environment isolation prevents reproducible public examples.",
+      "id": "K3_licensing_or_isolation_blocks",
+      "observed": {
+        "all_baseline_points_use_expected_grid": true,
+        "all_configs_network_disabled": true,
+        "expected_grids": 2,
+        "grid_files_verified": 2,
+        "grids_registered_in_run": 2,
+        "isolation_probes_ok": true,
+        "licences_documented": true
+      },
+      "threshold": "triggered if pinned grid files fail verification, grid licence/attribution metadata is missing, any isolated PROJ_DATA probe fails, network is enabled in any configuration, or baseline grid use/point transformation is incomplete",
+      "triggered": false
+    }
+  ],
+  "kill_triggered": false,
+  "kind": "gate",
+  "project": "gridabsent",
+  "schema_version": 1
+}
