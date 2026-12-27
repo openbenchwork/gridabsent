@@ -1,0 +1,1345 @@
+{
+  "dependencies": {
+    "uk_ostn15": {
+      "control_rows_changed": 0,
+      "control_rows_unaffected": 19,
+      "failed_pairs": 0,
+      "filename": "uk_os_OSTN15_NTv2_OSGBtoETRS.tif",
+      "grid_id": "uk_ostn15",
+      "material_pairs": 7,
+      "max_displacement_m": 5.305489630523578,
+      "pairs_requiring_grid": 7,
+      "pairs_tested": 26,
+      "recommended_action": "Install uk_os_OSTN15_NTv2_OSGBtoETRS.tif in PROJ_DATA (verify sha256 5d6ed64d2119952c4c559fa1fccbc594b6520fc3ec3ef2fc10be13202c4384fa). Without it, 7 of 7 grid-dependent CRS pair(s) silently fall back or fail, moving coordinates up to 5.305 m against a 1 m tolerance.",
+      "required_by": [
+        {
+          "baseline_operation": "hgridshift(uk_os_OSTN15_NTv2_OSGBtoETRS.tif)",
+          "baseline_pipeline": "proj=pipeline step proj=unitconvert xy_in=deg xy_out=rad step proj=hgridshift grids=uk_os_OSTN15_NTv2_OSGBtoETRS.tif step proj=unitconvert xy_in=rad xy_out=deg",
+          "baseline_pipelines": [
+            "proj=pipeline step proj=unitconvert xy_in=deg xy_out=rad step proj=hgridshift grids=uk_os_OSTN15_NTv2_OSGBtoETRS.tif step proj=unitconvert xy_in=rad xy_out=deg"
+          ],
+          "explanation": "Baseline used hgridshift(uk_os_OSTN15_NTv2_OSGBtoETRS.tif); removing uk_os_OSTN15_NTv2_OSGBtoETRS.tif made operation(s) 'OSGB36 to ETRS89 (2)' unavailable and PROJ silently selected helmert(x=446.448, y=-125.157, z=542.06, rx=0.15, ry=0.247, rz=0.842, s=-20.489); 8/8 points stayed finite with max displacement 2.300 m (mean 1.546 m) against a 1 m tolerance.",
+          "material": true,
+          "max_displacement_m": 2.2999879657281275,
+          "mean_displacement_m": 1.5457915672483646,
+          "n_failed": 0,
+          "n_ok": 8,
+          "n_points": 8,
+          "outcome": "shifted_fallback",
+          "p95_displacement_m": 2.272501665684489,
+          "pair_id": "gb-osgb36-to-etrs89",
+          "pipeline_changed": true,
+          "region_id": "great-britain",
+          "region_name": "Great Britain",
+          "selected_operation_after_removal": "helmert(x=446.448, y=-125.157, z=542.06, rx=0.15, ry=0.247, rz=0.842, s=-20.489)",
+          "selected_pipeline_after_removal": "proj=pipeline step proj=unitconvert xy_in=deg xy_out=rad step proj=push v_3 step proj=cart ellps=airy step proj=helmert x=446.448 y=-125.157 z=542.06 rx=0.15 ry=0.247 rz=0.842 s=-20.489 convention=position_vector step inv proj=cart ellps=GRS80 step proj=pop v_3 step proj=unitconvert xy_in=rad xy_out=deg",
+          "selected_pipelines_after_removal": [
+            "proj=pipeline step proj=unitconvert xy_in=deg xy_out=rad step proj=push v_3 step proj=cart ellps=airy step proj=helmert x=446.448 y=-125.157 z=542.06 rx=0.15 ry=0.247 rz=0.842 s=-20.489 convention=position_vector step inv proj=cart ellps=GRS80 step proj=pop v_3 step proj=unitconvert xy_in=rad xy_out=deg"
+          ],
+          "source_crs": "EPSG:4277",
+          "target_crs": "EPSG:4258",
+          "unavailable_operations_when_removed": [
+            "OSGB36 to ETRS89 (2)"
+          ]
+        },
+        {
+          "baseline_operation": "hgridshift(uk_os_OSTN15_NTv2_OSGBtoETRS.tif)",
+          "baseline_pipeline": "proj=pipeline step proj=unitconvert xy_in=deg xy_out=rad step proj=hgridshift grids=uk_os_OSTN15_NTv2_OSGBtoETRS.tif step proj=unitconvert xy_in=rad xy_out=deg",
+          "baseline_pipelines": [
+            "proj=pipeline step proj=unitconvert xy_in=deg xy_out=rad step proj=hgridshift grids=uk_os_OSTN15_NTv2_OSGBtoETRS.tif step proj=unitconvert xy_in=rad xy_out=deg"
+          ],
+          "explanation": "Baseline used hgridshift(uk_os_OSTN15_NTv2_OSGBtoETRS.tif); removing uk_os_OSTN15_NTv2_OSGBtoETRS.tif made operation(s) 'OSGB36 to WGS 84 (9)' unavailable and PROJ silently selected helmert(x=446.448, y=-125.157, z=542.06, rx=0.15, ry=0.247, rz=0.842, s=-20.489); 8/8 points stayed finite with max displacement 5.305 m (mean 2.016 m) against a 1 m tolerance.",
+          "material": true,
+          "max_displacement_m": 5.305489630523578,
+          "mean_displacement_m": 2.0160345369190282,
+          "n_failed": 0,
+          "n_ok": 8,
+          "n_points": 8,
+          "outcome": "shifted_fallback",
+          "p95_displacement_m": 4.333695975692567,
+          "pair_id": "gb-osgb36-to-wgs84",
+          "pipeline_changed": true,
+          "region_id": "great-britain",
+          "region_name": "Great Britain",
+          "selected_operation_after_removal": "helmert(x=446.448, y=-125.157, z=542.06, rx=0.15, ry=0.247, rz=0.842, s=-20.489)",
+          "selected_pipeline_after_removal": "proj=pipeline step proj=unitconvert xy_in=deg xy_out=rad step proj=push v_3 step proj=cart ellps=airy step proj=helmert x=446.448 y=-125.157 z=542.06 rx=0.15 ry=0.247 rz=0.842 s=-20.489 convention=position_vector step inv proj=cart ellps=WGS84 step proj=pop v_3 step proj=unitconvert xy_in=rad xy_out=deg",
+          "selected_pipelines_after_removal": [
+            "proj=pipeline step proj=unitconvert xy_in=deg xy_out=rad step proj=push v_3 step proj=cart ellps=airy step proj=helmert x=446.448 y=-125.157 z=542.06 rx=0.15 ry=0.247 rz=0.842 s=-20.489 convention=position_vector step inv proj=cart ellps=WGS84 step proj=pop v_3 step proj=unitconvert xy_in=rad xy_out=deg"
+          ],
+          "source_crs": "EPSG:4277",
+          "target_crs": "EPSG:4326",
+          "unavailable_operations_when_removed": [
+            "OSGB36 to WGS 84 (9)"
+          ]
+        },
+        {
+          "baseline_operation": "hgridshift(uk_os_OSTN15_NTv2_OSGBtoETRS.tif)",
+          "baseline_pipeline": "proj=pipeline step inv proj=tmerc lat_0=49 lon_0=-2 k=0.9996012717 x_0=400000 y_0=-100000 ellps=airy step proj=hgridshift grids=uk_os_OSTN15_NTv2_OSGBtoETRS.tif step proj=unitconvert xy_in=rad xy_out=deg",
+          "baseline_pipelines": [
+            "proj=pipeline step inv proj=tmerc lat_0=49 lon_0=-2 k=0.9996012717 x_0=400000 y_0=-100000 ellps=airy step proj=hgridshift grids=uk_os_OSTN15_NTv2_OSGBtoETRS.tif step proj=unitconvert xy_in=rad xy_out=deg"
+          ],
+          "explanation": "Baseline used hgridshift(uk_os_OSTN15_NTv2_OSGBtoETRS.tif); removing uk_os_OSTN15_NTv2_OSGBtoETRS.tif made operation(s) 'Inverse of British National Grid + OSGB36 to WGS 84 (9)' unavailable and PROJ silently selected helmert(x=446.448, y=-125.157, z=542.06, rx=0.15, ry=0.247, rz=0.842, s=-20.489); 8/8 points stayed finite with max displacement 3.043 m (mean 1.819 m) against a 1 m tolerance.",
+          "material": true,
+          "max_displacement_m": 3.0434763980775856,
+          "mean_displacement_m": 1.8185534011663829,
+          "n_failed": 0,
+          "n_ok": 8,
+          "n_points": 8,
+          "outcome": "shifted_fallback",
+          "p95_displacement_m": 2.9278970167489566,
+          "pair_id": "gb-bng-to-wgs84",
+          "pipeline_changed": true,
+          "region_id": "great-britain",
+          "region_name": "Great Britain",
+          "selected_operation_after_removal": "helmert(x=446.448, y=-125.157, z=542.06, rx=0.15, ry=0.247, rz=0.842, s=-20.489)",
+          "selected_pipeline_after_removal": "proj=pipeline step inv proj=tmerc lat_0=49 lon_0=-2 k=0.9996012717 x_0=400000 y_0=-100000 ellps=airy step proj=push v_3 step proj=cart ellps=airy step proj=helmert x=446.448 y=-125.157 z=542.06 rx=0.15 ry=0.247 rz=0.842 s=-20.489 convention=position_vector step inv proj=cart ellps=WGS84 step proj=pop v_3 step proj=unitconvert xy_in=rad xy_out=deg",
+          "selected_pipelines_after_removal": [
+            "proj=pipeline step inv proj=tmerc lat_0=49 lon_0=-2 k=0.9996012717 x_0=400000 y_0=-100000 ellps=airy step proj=push v_3 step proj=cart ellps=airy step proj=helmert x=446.448 y=-125.157 z=542.06 rx=0.15 ry=0.247 rz=0.842 s=-20.489 convention=position_vector step inv proj=cart ellps=WGS84 step proj=pop v_3 step proj=unitconvert xy_in=rad xy_out=deg"
+          ],
+          "source_crs": "EPSG:27700",
+          "target_crs": "EPSG:4326",
+          "unavailable_operations_when_removed": [
+            "Inverse of British National Grid + OSGB36 to WGS 84 (9)"
+          ]
+        },
+        {
+          "baseline_operation": "hgridshift(uk_os_OSTN15_NTv2_OSGBtoETRS.tif)",
+          "baseline_pipeline": "proj=pipeline step inv proj=tmerc lat_0=49 lon_0=-2 k=0.9996012717 x_0=400000 y_0=-100000 ellps=airy step proj=hgridshift grids=uk_os_OSTN15_NTv2_OSGBtoETRS.tif step proj=utm zone=30 ellps=GRS80",
+          "baseline_pipelines": [
+            "proj=pipeline step inv proj=tmerc lat_0=49 lon_0=-2 k=0.9996012717 x_0=400000 y_0=-100000 ellps=airy step proj=hgridshift grids=uk_os_OSTN15_NTv2_OSGBtoETRS.tif step proj=utm zone=30 ellps=GRS80"
+          ],
+          "explanation": "Baseline used hgridshift(uk_os_OSTN15_NTv2_OSGBtoETRS.tif); removing uk_os_OSTN15_NTv2_OSGBtoETRS.tif made operation(s) 'Inverse of British National Grid + OSGB36 to ETRS89 (2) + UTM zone 30N' unavailable and PROJ silently selected helmert(x=446.448, y=-125.157, z=542.06, rx=0.15, ry=0.247, rz=0.842, s=-20.489); 8/8 points stayed finite with max displacement 1.835 m (mean 1.346 m) against a 1 m tolerance.",
+          "material": true,
+          "max_displacement_m": 1.8349207538931451,
+          "mean_displacement_m": 1.346339799276973,
+          "n_failed": 0,
+          "n_ok": 8,
+          "n_points": 8,
+          "outcome": "shifted_fallback",
+          "p95_displacement_m": 1.821555568299811,
+          "pair_id": "gb-bng-to-etrs89-utm30",
+          "pipeline_changed": true,
+          "region_id": "great-britain",
+          "region_name": "Great Britain",
+          "selected_operation_after_removal": "helmert(x=446.448, y=-125.157, z=542.06, rx=0.15, ry=0.247, rz=0.842, s=-20.489)",
+          "selected_pipeline_after_removal": "proj=pipeline step inv proj=tmerc lat_0=49 lon_0=-2 k=0.9996012717 x_0=400000 y_0=-100000 ellps=airy step proj=push v_3 step proj=cart ellps=airy step proj=helmert x=446.448 y=-125.157 z=542.06 rx=0.15 ry=0.247 rz=0.842 s=-20.489 convention=position_vector step inv proj=cart ellps=GRS80 step proj=pop v_3 step proj=utm zone=30 ellps=GRS80",
+          "selected_pipelines_after_removal": [
+            "proj=pipeline step inv proj=tmerc lat_0=49 lon_0=-2 k=0.9996012717 x_0=400000 y_0=-100000 ellps=airy step proj=push v_3 step proj=cart ellps=airy step proj=helmert x=446.448 y=-125.157 z=542.06 rx=0.15 ry=0.247 rz=0.842 s=-20.489 convention=position_vector step inv proj=cart ellps=GRS80 step proj=pop v_3 step proj=utm zone=30 ellps=GRS80"
+          ],
+          "source_crs": "EPSG:27700",
+          "target_crs": "EPSG:25830",
+          "unavailable_operations_when_removed": [
+            "Inverse of British National Grid + OSGB36 to ETRS89 (2) + UTM zone 30N"
+          ]
+        },
+        {
+          "baseline_operation": "hgridshift(uk_os_OSTN15_NTv2_OSGBtoETRS.tif)",
+          "baseline_pipeline": "proj=pipeline step inv proj=tmerc lat_0=49 lon_0=-2 k=0.9996012717 x_0=400000 y_0=-100000 ellps=airy step proj=hgridshift grids=uk_os_OSTN15_NTv2_OSGBtoETRS.tif step proj=webmerc lat_0=0 lon_0=0 x_0=0 y_0=0 ellps=WGS84",
+          "baseline_pipelines": [
+            "proj=pipeline step inv proj=tmerc lat_0=49 lon_0=-2 k=0.9996012717 x_0=400000 y_0=-100000 ellps=airy step proj=hgridshift grids=uk_os_OSTN15_NTv2_OSGBtoETRS.tif step proj=webmerc lat_0=0 lon_0=0 x_0=0 y_0=0 ellps=WGS84"
+          ],
+          "explanation": "Baseline used hgridshift(uk_os_OSTN15_NTv2_OSGBtoETRS.tif); removing uk_os_OSTN15_NTv2_OSGBtoETRS.tif made operation(s) 'Inverse of British National Grid + OSGB36 to WGS 84 (9) + Popular Visualisation Pseudo-Mercator' unavailable and PROJ silently selected helmert(x=446.448, y=-125.157, z=542.06, rx=0.15, ry=0.247, rz=0.842, s=-20.489); 8/8 points stayed finite with max displacement 2.636 m (mean 1.807 m) against a 1 m tolerance.",
+          "material": true,
+          "max_displacement_m": 2.6357340896570634,
+          "mean_displacement_m": 1.8070495204272732,
+          "n_failed": 0,
+          "n_ok": 8,
+          "n_points": 8,
+          "outcome": "shifted_fallback",
+          "p95_displacement_m": 2.498203873339669,
+          "pair_id": "gb-bng-to-webmercator",
+          "pipeline_changed": true,
+          "region_id": "great-britain",
+          "region_name": "Great Britain",
+          "selected_operation_after_removal": "helmert(x=446.448, y=-125.157, z=542.06, rx=0.15, ry=0.247, rz=0.842, s=-20.489)",
+          "selected_pipeline_after_removal": "proj=pipeline step inv proj=tmerc lat_0=49 lon_0=-2 k=0.9996012717 x_0=400000 y_0=-100000 ellps=airy step proj=push v_3 step proj=cart ellps=airy step proj=helmert x=446.448 y=-125.157 z=542.06 rx=0.15 ry=0.247 rz=0.842 s=-20.489 convention=position_vector step inv proj=cart ellps=WGS84 step proj=pop v_3 step proj=webmerc lat_0=0 lon_0=0 x_0=0 y_0=0 ellps=WGS84",
+          "selected_pipelines_after_removal": [
+            "proj=pipeline step inv proj=tmerc lat_0=49 lon_0=-2 k=0.9996012717 x_0=400000 y_0=-100000 ellps=airy step proj=push v_3 step proj=cart ellps=airy step proj=helmert x=446.448 y=-125.157 z=542.06 rx=0.15 ry=0.247 rz=0.842 s=-20.489 convention=position_vector step inv proj=cart ellps=WGS84 step proj=pop v_3 step proj=webmerc lat_0=0 lon_0=0 x_0=0 y_0=0 ellps=WGS84"
+          ],
+          "source_crs": "EPSG:27700",
+          "target_crs": "EPSG:3857",
+          "unavailable_operations_when_removed": [
+            "Inverse of British National Grid + OSGB36 to WGS 84 (9) + Popular Visualisation Pseudo-Mercator"
+          ]
+        },
+        {
+          "baseline_operation": "inv hgridshift(uk_os_OSTN15_NTv2_OSGBtoETRS.tif)",
+          "baseline_pipeline": "proj=pipeline step proj=unitconvert xy_in=deg xy_out=rad step inv proj=hgridshift grids=uk_os_OSTN15_NTv2_OSGBtoETRS.tif step proj=tmerc lat_0=49 lon_0=-2 k=0.9996012717 x_0=400000 y_0=-100000 ellps=airy",
+          "baseline_pipelines": [
+            "proj=pipeline step proj=unitconvert xy_in=deg xy_out=rad step inv proj=hgridshift grids=uk_os_OSTN15_NTv2_OSGBtoETRS.tif step proj=tmerc lat_0=49 lon_0=-2 k=0.9996012717 x_0=400000 y_0=-100000 ellps=airy"
+          ],
+          "explanation": "Baseline used inv hgridshift(uk_os_OSTN15_NTv2_OSGBtoETRS.tif); removing uk_os_OSTN15_NTv2_OSGBtoETRS.tif made operation(s) 'Inverse of OSGB36 to WGS 84 (9) + British National Grid' unavailable and PROJ silently selected inv helmert(x=446.448, y=-125.157, z=542.06, rx=0.15, ry=0.247, rz=0.842, s=-20.489); 8/8 points stayed finite with max displacement 3.654 m (mean 2.071 m) against a 1 m tolerance.",
+          "material": true,
+          "max_displacement_m": 3.653551107731295,
+          "mean_displacement_m": 2.071312250296709,
+          "n_failed": 0,
+          "n_ok": 8,
+          "n_points": 8,
+          "outcome": "shifted_fallback",
+          "p95_displacement_m": 3.491789761355517,
+          "pair_id": "gb-wgs84-to-bng",
+          "pipeline_changed": true,
+          "region_id": "great-britain",
+          "region_name": "Great Britain",
+          "selected_operation_after_removal": "inv helmert(x=446.448, y=-125.157, z=542.06, rx=0.15, ry=0.247, rz=0.842, s=-20.489)",
+          "selected_pipeline_after_removal": "proj=pipeline step proj=unitconvert xy_in=deg xy_out=rad step proj=push v_3 step proj=cart ellps=WGS84 step inv proj=helmert x=446.448 y=-125.157 z=542.06 rx=0.15 ry=0.247 rz=0.842 s=-20.489 convention=position_vector step inv proj=cart ellps=airy step proj=pop v_3 step proj=tmerc lat_0=49 lon_0=-2 k=0.9996012717 x_0=400000 y_0=-100000 ellps=airy",
+          "selected_pipelines_after_removal": [
+            "proj=pipeline step proj=unitconvert xy_in=deg xy_out=rad step proj=push v_3 step proj=cart ellps=WGS84 step inv proj=helmert x=446.448 y=-125.157 z=542.06 rx=0.15 ry=0.247 rz=0.842 s=-20.489 convention=position_vector step inv proj=cart ellps=airy step proj=pop v_3 step proj=tmerc lat_0=49 lon_0=-2 k=0.9996012717 x_0=400000 y_0=-100000 ellps=airy"
+          ],
+          "source_crs": "EPSG:4326",
+          "target_crs": "EPSG:27700",
+          "unavailable_operations_when_removed": [
+            "Inverse of OSGB36 to WGS 84 (9) + British National Grid"
+          ]
+        },
+        {
+          "baseline_operation": "inv hgridshift(uk_os_OSTN15_NTv2_OSGBtoETRS.tif)",
+          "baseline_pipeline": "proj=pipeline step proj=unitconvert xy_in=deg xy_out=rad step inv proj=hgridshift grids=uk_os_OSTN15_NTv2_OSGBtoETRS.tif step proj=unitconvert xy_in=rad xy_out=deg",
+          "baseline_pipelines": [
+            "proj=pipeline step proj=unitconvert xy_in=deg xy_out=rad step inv proj=hgridshift grids=uk_os_OSTN15_NTv2_OSGBtoETRS.tif step proj=unitconvert xy_in=rad xy_out=deg"
+          ],
+          "explanation": "Baseline used inv hgridshift(uk_os_OSTN15_NTv2_OSGBtoETRS.tif); removing uk_os_OSTN15_NTv2_OSGBtoETRS.tif made operation(s) 'Inverse of OSGB36 to ETRS89 (2)' unavailable and PROJ silently selected inv helmert(x=446.448, y=-125.157, z=542.06, rx=0.15, ry=0.247, rz=0.842, s=-20.489); 8/8 points stayed finite with max displacement 2.274 m (mean 1.630 m) against a 1 m tolerance.",
+          "material": true,
+          "max_displacement_m": 2.2741300449652706,
+          "mean_displacement_m": 1.6296591238978027,
+          "n_failed": 0,
+          "n_ok": 8,
+          "n_points": 8,
+          "outcome": "shifted_fallback",
+          "p95_displacement_m": 2.2281802193177986,
+          "pair_id": "gb-etrs89-to-osgb36",
+          "pipeline_changed": true,
+          "region_id": "great-britain",
+          "region_name": "Great Britain",
+          "selected_operation_after_removal": "inv helmert(x=446.448, y=-125.157, z=542.06, rx=0.15, ry=0.247, rz=0.842, s=-20.489)",
+          "selected_pipeline_after_removal": "proj=pipeline step proj=unitconvert xy_in=deg xy_out=rad step proj=push v_3 step proj=cart ellps=WGS84 step inv proj=helmert x=446.448 y=-125.157 z=542.06 rx=0.15 ry=0.247 rz=0.842 s=-20.489 convention=position_vector step inv proj=cart ellps=airy step proj=pop v_3 step proj=unitconvert xy_in=rad xy_out=deg",
+          "selected_pipelines_after_removal": [
+            "proj=pipeline step proj=unitconvert xy_in=deg xy_out=rad step proj=push v_3 step proj=cart ellps=WGS84 step inv proj=helmert x=446.448 y=-125.157 z=542.06 rx=0.15 ry=0.247 rz=0.842 s=-20.489 convention=position_vector step inv proj=cart ellps=airy step proj=pop v_3 step proj=unitconvert xy_in=rad xy_out=deg"
+          ],
+          "source_crs": "EPSG:4258",
+          "target_crs": "EPSG:4277",
+          "unavailable_operations_when_removed": [
+            "Inverse of OSGB36 to ETRS89 (2)"
+          ]
+        }
+      ],
+      "severity": "material",
+      "sha256": "5d6ed64d2119952c4c559fa1fccbc594b6520fc3ec3ef2fc10be13202c4384fa",
+      "url": "https://cdn.proj.org/uk_os_OSTN15_NTv2_OSGBtoETRS.tif"
+    },
+    "us_nadcon_us": {
+      "control_rows_changed": 0,
+      "control_rows_unaffected": 7,
+      "failed_pairs": 0,
+      "filename": "us_noaa_conus.tif",
+      "grid_id": "us_nadcon_us",
+      "material_pairs": 19,
+      "max_displacement_m": 18.638800280705585,
+      "pairs_requiring_grid": 19,
+      "pairs_tested": 26,
+      "recommended_action": "Install us_noaa_conus.tif in PROJ_DATA (verify sha256 44611d823c48e5347500ee6afe40ff33d2b88cf817bf59f705ed4a4c3bd687d7). Without it, 19 of 19 grid-dependent CRS pair(s) silently fall back or fail, moving coordinates up to 18.639 m against a 1 m tolerance.",
+      "required_by": [
+        {
+          "baseline_operation": "hgridshift(us_noaa_conus.tif)",
+          "baseline_pipeline": "proj=pipeline step proj=unitconvert xy_in=deg xy_out=rad step proj=hgridshift grids=us_noaa_conus.tif step proj=unitconvert xy_in=rad xy_out=deg",
+          "baseline_pipelines": [
+            "proj=pipeline step proj=unitconvert xy_in=deg xy_out=rad step proj=hgridshift grids=us_noaa_conus.tif step proj=unitconvert xy_in=rad xy_out=deg"
+          ],
+          "explanation": "Baseline used hgridshift(us_noaa_conus.tif); removing us_noaa_conus.tif made operation(s) 'NAD27 to NAD83 (1)' unavailable and PROJ silently selected helmert(x=-8, y=159, z=175); 8/8 points stayed finite with max displacement 8.268 m (mean 4.304 m) against a 1 m tolerance.",
+          "material": true,
+          "max_displacement_m": 8.268273511776263,
+          "mean_displacement_m": 4.304372175418366,
+          "n_failed": 0,
+          "n_ok": 8,
+          "n_points": 8,
+          "outcome": "shifted_fallback",
+          "p95_displacement_m": 7.794488117302082,
+          "pair_id": "us-nad27-to-nad83",
+          "pipeline_changed": true,
+          "region_id": "us-west",
+          "region_name": "US West",
+          "selected_operation_after_removal": "helmert(x=-8, y=159, z=175)",
+          "selected_pipeline_after_removal": "proj=pipeline step proj=unitconvert xy_in=deg xy_out=rad step proj=push v_3 step proj=cart ellps=clrk66 step proj=helmert x=-8 y=159 z=175 step inv proj=cart ellps=GRS80 step proj=pop v_3 step proj=unitconvert xy_in=rad xy_out=deg",
+          "selected_pipelines_after_removal": [
+            "proj=pipeline step proj=unitconvert xy_in=deg xy_out=rad step proj=push v_3 step proj=cart ellps=clrk66 step proj=helmert x=-8 y=159 z=175 step inv proj=cart ellps=GRS80 step proj=pop v_3 step proj=unitconvert xy_in=rad xy_out=deg"
+          ],
+          "source_crs": "EPSG:4267",
+          "target_crs": "EPSG:4269",
+          "unavailable_operations_when_removed": [
+            "NAD27 to NAD83 (1)"
+          ]
+        },
+        {
+          "baseline_operation": "hgridshift(us_noaa_conus.tif)",
+          "baseline_pipeline": "proj=pipeline step proj=unitconvert xy_in=deg xy_out=rad step proj=hgridshift grids=us_noaa_conus.tif step proj=unitconvert xy_in=rad xy_out=deg",
+          "baseline_pipelines": [
+            "proj=pipeline step proj=unitconvert xy_in=deg xy_out=rad step proj=hgridshift grids=us_noaa_conus.tif step proj=unitconvert xy_in=rad xy_out=deg"
+          ],
+          "explanation": "Baseline used hgridshift(us_noaa_conus.tif); removing us_noaa_conus.tif made operation(s) 'NAD27 to WGS 84 (37)', 'NAD27 to WGS 84 (38)', 'NAD27 to WGS 84 (39)' and 39 more unavailable and PROJ silently selected helmert(x=-8, y=159, z=175); 8/8 points stayed finite with max displacement 7.970 m (mean 4.737 m) against a 1 m tolerance.",
+          "material": true,
+          "max_displacement_m": 7.970400980785698,
+          "mean_displacement_m": 4.737275376368492,
+          "n_failed": 0,
+          "n_ok": 8,
+          "n_points": 8,
+          "outcome": "shifted_fallback",
+          "p95_displacement_m": 7.346323510594278,
+          "pair_id": "us-nad27-to-wgs84",
+          "pipeline_changed": true,
+          "region_id": "us-west",
+          "region_name": "US West",
+          "selected_operation_after_removal": "helmert(x=-8, y=159, z=175)",
+          "selected_pipeline_after_removal": "proj=pipeline step proj=unitconvert xy_in=deg xy_out=rad step proj=push v_3 step proj=cart ellps=clrk66 step proj=helmert x=-8 y=159 z=175 step inv proj=cart ellps=WGS84 step proj=pop v_3 step proj=unitconvert xy_in=rad xy_out=deg",
+          "selected_pipelines_after_removal": [
+            "proj=pipeline step proj=unitconvert xy_in=deg xy_out=rad step proj=push v_3 step proj=cart ellps=clrk66 step proj=helmert x=-8 y=159 z=175 step inv proj=cart ellps=WGS84 step proj=pop v_3 step proj=unitconvert xy_in=rad xy_out=deg"
+          ],
+          "source_crs": "EPSG:4267",
+          "target_crs": "EPSG:4326",
+          "unavailable_operations_when_removed": [
+            "NAD27 to WGS 84 (37)",
+            "NAD27 to WGS 84 (38)",
+            "NAD27 to WGS 84 (39)",
+            "NAD27 to WGS 84 (40)",
+            "NAD27 to WGS 84 (41)",
+            "NAD27 to WGS 84 (42)",
+            "NAD27 to WGS 84 (43)",
+            "NAD27 to WGS 84 (44)",
+            "NAD27 to WGS 84 (45)",
+            "NAD27 to WGS 84 (46)",
+            "NAD27 to WGS 84 (47)",
+            "NAD27 to WGS 84 (48)",
+            "NAD27 to WGS 84 (49)",
+            "NAD27 to WGS 84 (50)",
+            "NAD27 to WGS 84 (51)",
+            "NAD27 to WGS 84 (52)",
+            "NAD27 to WGS 84 (53)",
+            "NAD27 to WGS 84 (54)",
+            "NAD27 to WGS 84 (55)",
+            "NAD27 to WGS 84 (56)",
+            "NAD27 to WGS 84 (57)",
+            "NAD27 to WGS 84 (58)",
+            "NAD27 to WGS 84 (59)",
+            "NAD27 to WGS 84 (60)",
+            "NAD27 to WGS 84 (61)",
+            "NAD27 to WGS 84 (62)",
+            "NAD27 to WGS 84 (63)",
+            "NAD27 to WGS 84 (64)",
+            "NAD27 to WGS 84 (65)",
+            "NAD27 to WGS 84 (66)",
+            "NAD27 to WGS 84 (67)",
+            "NAD27 to WGS 84 (68)",
+            "NAD27 to WGS 84 (69)",
+            "NAD27 to WGS 84 (70)",
+            "NAD27 to WGS 84 (71)",
+            "NAD27 to WGS 84 (72)",
+            "NAD27 to WGS 84 (73)",
+            "NAD27 to WGS 84 (74)",
+            "NAD27 to WGS 84 (75)",
+            "NAD27 to WGS 84 (76)",
+            "NAD27 to WGS 84 (77)",
+            "NAD27 to WGS 84 (79)"
+          ]
+        },
+        {
+          "baseline_operation": "hgridshift(us_noaa_conus.tif)",
+          "baseline_pipeline": "proj=pipeline step inv proj=utm zone=10 ellps=clrk66 step proj=hgridshift grids=us_noaa_conus.tif step proj=unitconvert xy_in=rad xy_out=deg",
+          "baseline_pipelines": [
+            "proj=pipeline step inv proj=utm zone=10 ellps=clrk66 step proj=hgridshift grids=us_noaa_conus.tif step proj=unitconvert xy_in=rad xy_out=deg"
+          ],
+          "explanation": "Baseline used hgridshift(us_noaa_conus.tif); removing us_noaa_conus.tif made operation(s) 'Inverse of UTM zone 10N + NAD27 to NAD83 (1) + NAD83 to WGS 84 (41)', 'Inverse of UTM zone 10N + NAD27 to NAD83 (1) + NAD83 to WGS 84 (43)', 'Inverse of UTM zone 10N + NAD27 to NAD83 (1) + NAD83 to WGS 84 (48)' and 2 more unavailable and PROJ silently selected helmert(x=-8, y=159, z=175); 8/8 points stayed finite with max displacement 7.275 m (mean 5.126 m) against a 1 m tolerance.",
+          "material": true,
+          "max_displacement_m": 7.275221435725279,
+          "mean_displacement_m": 5.126141198952054,
+          "n_failed": 0,
+          "n_ok": 8,
+          "n_points": 8,
+          "outcome": "shifted_fallback",
+          "p95_displacement_m": 6.8958506038517555,
+          "pair_id": "us-nad27-utm10-to-wgs84",
+          "pipeline_changed": true,
+          "region_id": "us-west",
+          "region_name": "US West",
+          "selected_operation_after_removal": "helmert(x=-8, y=159, z=175)",
+          "selected_pipeline_after_removal": "proj=pipeline step inv proj=utm zone=10 ellps=clrk66 step proj=push v_3 step proj=cart ellps=clrk66 step proj=helmert x=-8 y=159 z=175 step inv proj=cart ellps=WGS84 step proj=pop v_3 step proj=unitconvert xy_in=rad xy_out=deg",
+          "selected_pipelines_after_removal": [
+            "proj=pipeline step inv proj=utm zone=10 ellps=clrk66 step proj=push v_3 step proj=cart ellps=clrk66 step proj=helmert x=-8 y=159 z=175 step inv proj=cart ellps=WGS84 step proj=pop v_3 step proj=unitconvert xy_in=rad xy_out=deg"
+          ],
+          "source_crs": "EPSG:26710",
+          "target_crs": "EPSG:4326",
+          "unavailable_operations_when_removed": [
+            "Inverse of UTM zone 10N + NAD27 to NAD83 (1) + NAD83 to WGS 84 (41)",
+            "Inverse of UTM zone 10N + NAD27 to NAD83 (1) + NAD83 to WGS 84 (43)",
+            "Inverse of UTM zone 10N + NAD27 to NAD83 (1) + NAD83 to WGS 84 (48)",
+            "Inverse of UTM zone 10N + NAD27 to NAD83 (1) + NAD83 to WGS 84 (54)",
+            "Inverse of UTM zone 10N + NAD27 to WGS 84 (79)"
+          ]
+        },
+        {
+          "baseline_operation": "hgridshift(us_noaa_conus.tif)",
+          "baseline_pipeline": "proj=pipeline step inv proj=utm zone=11 ellps=clrk66 step proj=hgridshift grids=us_noaa_conus.tif step proj=utm zone=11 ellps=GRS80",
+          "baseline_pipelines": [
+            "proj=pipeline step inv proj=utm zone=11 ellps=clrk66 step proj=hgridshift grids=us_noaa_conus.tif step proj=utm zone=11 ellps=GRS80"
+          ],
+          "explanation": "Baseline used hgridshift(us_noaa_conus.tif); removing us_noaa_conus.tif made operation(s) 'Inverse of UTM zone 11N + NAD27 to NAD83 (1) + UTM zone 11N' unavailable and PROJ silently selected helmert(x=-8, y=159, z=175); 8/8 points stayed finite with max displacement 6.311 m (mean 3.923 m) against a 1 m tolerance.",
+          "material": true,
+          "max_displacement_m": 6.310734032248554,
+          "mean_displacement_m": 3.9234038209954227,
+          "n_failed": 0,
+          "n_ok": 8,
+          "n_points": 8,
+          "outcome": "shifted_fallback",
+          "p95_displacement_m": 6.101981110563241,
+          "pair_id": "us-nad27-utm11-to-nad83-utm11",
+          "pipeline_changed": true,
+          "region_id": "us-west",
+          "region_name": "US West",
+          "selected_operation_after_removal": "helmert(x=-8, y=159, z=175)",
+          "selected_pipeline_after_removal": "proj=pipeline step inv proj=utm zone=11 ellps=clrk66 step proj=push v_3 step proj=cart ellps=clrk66 step proj=helmert x=-8 y=159 z=175 step inv proj=cart ellps=GRS80 step proj=pop v_3 step proj=utm zone=11 ellps=GRS80",
+          "selected_pipelines_after_removal": [
+            "proj=pipeline step inv proj=utm zone=11 ellps=clrk66 step proj=push v_3 step proj=cart ellps=clrk66 step proj=helmert x=-8 y=159 z=175 step inv proj=cart ellps=GRS80 step proj=pop v_3 step proj=utm zone=11 ellps=GRS80"
+          ],
+          "source_crs": "EPSG:26711",
+          "target_crs": "EPSG:26911",
+          "unavailable_operations_when_removed": [
+            "Inverse of UTM zone 11N + NAD27 to NAD83 (1) + UTM zone 11N"
+          ]
+        },
+        {
+          "baseline_operation": "hgridshift(us_noaa_conus.tif)",
+          "baseline_pipeline": "proj=pipeline step proj=unitconvert xy_in=us-ft xy_out=m step inv proj=lcc lat_0=36.5 lon_0=-120.5 lat_1=38.4333333333333 lat_2=37.0666666666667 x_0=609601.219202438 y_0=0 ellps=clrk66 step proj=hgridshift grids=us_noaa_conus.tif step proj=lcc lat_0=36.5 lon_0=-120.5 lat_1=38.4333333333333 lat_2=37.0666666666667 x_0=2000000.0001016 y_0=500000.0001016 ellps=GRS80 step proj=unitconvert xy_in=m xy_out=us-ft",
+          "baseline_pipelines": [
+            "proj=pipeline step proj=unitconvert xy_in=us-ft xy_out=m step inv proj=lcc lat_0=36.5 lon_0=-120.5 lat_1=38.4333333333333 lat_2=37.0666666666667 x_0=609601.219202438 y_0=0 ellps=clrk66 step proj=hgridshift grids=us_noaa_conus.tif step proj=lcc lat_0=36.5 lon_0=-120.5 lat_1=38.4333333333333 lat_2=37.0666666666667 x_0=2000000.0001016 y_0=500000.0001016 ellps=GRS80 step proj=unitconvert xy_in=m xy_out=us-ft"
+          ],
+          "explanation": "Baseline used hgridshift(us_noaa_conus.tif); removing us_noaa_conus.tif made operation(s) 'Inverse of California CS27 zone III + NAD27 to NAD83 (1) + SPCS83 California zone 3 (US survey foot)' unavailable and PROJ silently selected helmert(x=-8, y=159, z=175); 8/8 points stayed finite with max displacement 7.056 m (mean 3.991 m) against a 1 m tolerance.",
+          "material": true,
+          "max_displacement_m": 7.056037598947706,
+          "mean_displacement_m": 3.9912023944305797,
+          "n_failed": 0,
+          "n_ok": 8,
+          "n_points": 8,
+          "outcome": "shifted_fallback",
+          "p95_displacement_m": 6.968700240314767,
+          "pair_id": "us-nad27-ca3-to-nad83-ca3",
+          "pipeline_changed": true,
+          "region_id": "us-west",
+          "region_name": "US West",
+          "selected_operation_after_removal": "helmert(x=-8, y=159, z=175)",
+          "selected_pipeline_after_removal": "proj=pipeline step proj=unitconvert xy_in=us-ft xy_out=m step inv proj=lcc lat_0=36.5 lon_0=-120.5 lat_1=38.4333333333333 lat_2=37.0666666666667 x_0=609601.219202438 y_0=0 ellps=clrk66 step proj=push v_3 step proj=cart ellps=clrk66 step proj=helmert x=-8 y=159 z=175 step inv proj=cart ellps=GRS80 step proj=pop v_3 step proj=lcc lat_0=36.5 lon_0=-120.5 lat_1=38.4333333333333 lat_2=37.0666666666667 x_0=2000000.0001016 y_0=500000.0001016 ellps=GRS80 step proj=unitconvert xy_in=m xy_out=us-ft",
+          "selected_pipelines_after_removal": [
+            "proj=pipeline step proj=unitconvert xy_in=us-ft xy_out=m step inv proj=lcc lat_0=36.5 lon_0=-120.5 lat_1=38.4333333333333 lat_2=37.0666666666667 x_0=609601.219202438 y_0=0 ellps=clrk66 step proj=push v_3 step proj=cart ellps=clrk66 step proj=helmert x=-8 y=159 z=175 step inv proj=cart ellps=GRS80 step proj=pop v_3 step proj=lcc lat_0=36.5 lon_0=-120.5 lat_1=38.4333333333333 lat_2=37.0666666666667 x_0=2000000.0001016 y_0=500000.0001016 ellps=GRS80 step proj=unitconvert xy_in=m xy_out=us-ft"
+          ],
+          "source_crs": "EPSG:26743",
+          "target_crs": "EPSG:2227",
+          "unavailable_operations_when_removed": [
+            "Inverse of California CS27 zone III + NAD27 to NAD83 (1) + SPCS83 California zone 3 (US survey foot)"
+          ]
+        },
+        {
+          "baseline_operation": "inv hgridshift(us_noaa_conus.tif)",
+          "baseline_pipeline": "proj=pipeline step proj=unitconvert xy_in=deg xy_out=rad step inv proj=hgridshift grids=us_noaa_conus.tif step proj=unitconvert xy_in=rad xy_out=deg",
+          "baseline_pipelines": [
+            "proj=pipeline step proj=unitconvert xy_in=deg xy_out=rad step inv proj=hgridshift grids=us_noaa_conus.tif step proj=unitconvert xy_in=rad xy_out=deg"
+          ],
+          "explanation": "Baseline used inv hgridshift(us_noaa_conus.tif); removing us_noaa_conus.tif made operation(s) 'Inverse of NAD27 to WGS 84 (37)', 'Inverse of NAD27 to WGS 84 (38)', 'Inverse of NAD27 to WGS 84 (39)' and 39 more unavailable and PROJ silently selected helmert(x=8, y=-159, z=-175); 8/8 points stayed finite with max displacement 8.754 m (mean 4.917 m) against a 1 m tolerance.",
+          "material": true,
+          "max_displacement_m": 8.754013406969626,
+          "mean_displacement_m": 4.916853797533773,
+          "n_failed": 0,
+          "n_ok": 8,
+          "n_points": 8,
+          "outcome": "shifted_fallback",
+          "p95_displacement_m": 8.081418379928385,
+          "pair_id": "us-wgs84-to-nad27",
+          "pipeline_changed": true,
+          "region_id": "us-west",
+          "region_name": "US West",
+          "selected_operation_after_removal": "helmert(x=8, y=-159, z=-175)",
+          "selected_pipeline_after_removal": "proj=pipeline step proj=unitconvert xy_in=deg xy_out=rad step proj=push v_3 step proj=cart ellps=WGS84 step proj=helmert x=8 y=-159 z=-175 step inv proj=cart ellps=clrk66 step proj=pop v_3 step proj=unitconvert xy_in=rad xy_out=deg",
+          "selected_pipelines_after_removal": [
+            "proj=pipeline step proj=unitconvert xy_in=deg xy_out=rad step proj=push v_3 step proj=cart ellps=WGS84 step proj=helmert x=8 y=-159 z=-175 step inv proj=cart ellps=clrk66 step proj=pop v_3 step proj=unitconvert xy_in=rad xy_out=deg"
+          ],
+          "source_crs": "EPSG:4326",
+          "target_crs": "EPSG:4267",
+          "unavailable_operations_when_removed": [
+            "Inverse of NAD27 to WGS 84 (37)",
+            "Inverse of NAD27 to WGS 84 (38)",
+            "Inverse of NAD27 to WGS 84 (39)",
+            "Inverse of NAD27 to WGS 84 (40)",
+            "Inverse of NAD27 to WGS 84 (41)",
+            "Inverse of NAD27 to WGS 84 (42)",
+            "Inverse of NAD27 to WGS 84 (43)",
+            "Inverse of NAD27 to WGS 84 (44)",
+            "Inverse of NAD27 to WGS 84 (45)",
+            "Inverse of NAD27 to WGS 84 (46)",
+            "Inverse of NAD27 to WGS 84 (47)",
+            "Inverse of NAD27 to WGS 84 (48)",
+            "Inverse of NAD27 to WGS 84 (49)",
+            "Inverse of NAD27 to WGS 84 (50)",
+            "Inverse of NAD27 to WGS 84 (51)",
+            "Inverse of NAD27 to WGS 84 (52)",
+            "Inverse of NAD27 to WGS 84 (53)",
+            "Inverse of NAD27 to WGS 84 (54)",
+            "Inverse of NAD27 to WGS 84 (55)",
+            "Inverse of NAD27 to WGS 84 (56)",
+            "Inverse of NAD27 to WGS 84 (57)",
+            "Inverse of NAD27 to WGS 84 (58)",
+            "Inverse of NAD27 to WGS 84 (59)",
+            "Inverse of NAD27 to WGS 84 (60)",
+            "Inverse of NAD27 to WGS 84 (61)",
+            "Inverse of NAD27 to WGS 84 (62)",
+            "Inverse of NAD27 to WGS 84 (63)",
+            "Inverse of NAD27 to WGS 84 (64)",
+            "Inverse of NAD27 to WGS 84 (65)",
+            "Inverse of NAD27 to WGS 84 (66)",
+            "Inverse of NAD27 to WGS 84 (67)",
+            "Inverse of NAD27 to WGS 84 (68)",
+            "Inverse of NAD27 to WGS 84 (69)",
+            "Inverse of NAD27 to WGS 84 (70)",
+            "Inverse of NAD27 to WGS 84 (71)",
+            "Inverse of NAD27 to WGS 84 (72)",
+            "Inverse of NAD27 to WGS 84 (73)",
+            "Inverse of NAD27 to WGS 84 (74)",
+            "Inverse of NAD27 to WGS 84 (75)",
+            "Inverse of NAD27 to WGS 84 (76)",
+            "Inverse of NAD27 to WGS 84 (77)",
+            "Inverse of NAD27 to WGS 84 (79)"
+          ]
+        },
+        {
+          "baseline_operation": "hgridshift(us_noaa_conus.tif)",
+          "baseline_pipeline": "proj=pipeline step proj=unitconvert xy_in=deg xy_out=rad step proj=hgridshift grids=us_noaa_conus.tif step proj=unitconvert xy_in=rad xy_out=deg",
+          "baseline_pipelines": [
+            "proj=pipeline step proj=unitconvert xy_in=deg xy_out=rad step proj=hgridshift grids=us_noaa_conus.tif step proj=unitconvert xy_in=rad xy_out=deg"
+          ],
+          "explanation": "Baseline used hgridshift(us_noaa_conus.tif); removing us_noaa_conus.tif made the grid-dependent operation unavailable and PROJ silently selected helmert(x=-8, y=159, z=175); 8/8 points stayed finite with max displacement 9.641 m (mean 3.742 m) against a 1 m tolerance.",
+          "material": true,
+          "max_displacement_m": 9.641338384404738,
+          "mean_displacement_m": 3.7416317838629833,
+          "n_failed": 0,
+          "n_ok": 8,
+          "n_points": 8,
+          "outcome": "shifted_fallback",
+          "p95_displacement_m": 9.41552215864175,
+          "pair_id": "us-nad27-to-nad83-2011",
+          "pipeline_changed": true,
+          "region_id": "us-central",
+          "region_name": "US Central",
+          "selected_operation_after_removal": "helmert(x=-8, y=159, z=175)",
+          "selected_pipeline_after_removal": "proj=pipeline step proj=unitconvert xy_in=deg xy_out=rad step proj=push v_3 step proj=cart ellps=clrk66 step proj=helmert x=-8 y=159 z=175 step inv proj=cart ellps=GRS80 step proj=pop v_3 step proj=unitconvert xy_in=rad xy_out=deg",
+          "selected_pipelines_after_removal": [
+            "proj=pipeline step proj=unitconvert xy_in=deg xy_out=rad step proj=push v_3 step proj=cart ellps=clrk66 step proj=helmert x=-8 y=159 z=175 step inv proj=cart ellps=GRS80 step proj=pop v_3 step proj=unitconvert xy_in=rad xy_out=deg"
+          ],
+          "source_crs": "EPSG:4267",
+          "target_crs": "EPSG:6318",
+          "unavailable_operations_when_removed": []
+        },
+        {
+          "baseline_operation": "hgridshift(us_noaa_conus.tif)",
+          "baseline_pipeline": "proj=pipeline step inv proj=utm zone=12 ellps=clrk66 step proj=hgridshift grids=us_noaa_conus.tif step proj=utm zone=12 ellps=GRS80",
+          "baseline_pipelines": [
+            "proj=pipeline step inv proj=utm zone=12 ellps=clrk66 step proj=hgridshift grids=us_noaa_conus.tif step proj=utm zone=12 ellps=GRS80"
+          ],
+          "explanation": "Baseline used hgridshift(us_noaa_conus.tif); removing us_noaa_conus.tif made operation(s) 'Inverse of UTM zone 12N + NAD27 to NAD83 (1) + UTM zone 12N' unavailable and PROJ silently selected helmert(x=-8, y=159, z=175); 8/8 points stayed finite with max displacement 5.577 m (mean 2.785 m) against a 1 m tolerance.",
+          "material": true,
+          "max_displacement_m": 5.576986070470493,
+          "mean_displacement_m": 2.7849155638602654,
+          "n_failed": 0,
+          "n_ok": 8,
+          "n_points": 8,
+          "outcome": "shifted_fallback",
+          "p95_displacement_m": 4.9311824823493495,
+          "pair_id": "us-nad27-utm12-to-nad83-utm12",
+          "pipeline_changed": true,
+          "region_id": "us-central",
+          "region_name": "US Central",
+          "selected_operation_after_removal": "helmert(x=-8, y=159, z=175)",
+          "selected_pipeline_after_removal": "proj=pipeline step inv proj=utm zone=12 ellps=clrk66 step proj=push v_3 step proj=cart ellps=clrk66 step proj=helmert x=-8 y=159 z=175 step inv proj=cart ellps=GRS80 step proj=pop v_3 step proj=utm zone=12 ellps=GRS80",
+          "selected_pipelines_after_removal": [
+            "proj=pipeline step inv proj=utm zone=12 ellps=clrk66 step proj=push v_3 step proj=cart ellps=clrk66 step proj=helmert x=-8 y=159 z=175 step inv proj=cart ellps=GRS80 step proj=pop v_3 step proj=utm zone=12 ellps=GRS80"
+          ],
+          "source_crs": "EPSG:26712",
+          "target_crs": "EPSG:26912",
+          "unavailable_operations_when_removed": [
+            "Inverse of UTM zone 12N + NAD27 to NAD83 (1) + UTM zone 12N"
+          ]
+        },
+        {
+          "baseline_operation": "hgridshift(us_noaa_conus.tif)",
+          "baseline_pipeline": "proj=pipeline step inv proj=utm zone=13 ellps=clrk66 step proj=hgridshift grids=us_noaa_conus.tif step proj=utm zone=13 ellps=GRS80",
+          "baseline_pipelines": [
+            "proj=pipeline step inv proj=utm zone=13 ellps=clrk66 step proj=hgridshift grids=us_noaa_conus.tif step proj=utm zone=13 ellps=GRS80"
+          ],
+          "explanation": "Baseline used hgridshift(us_noaa_conus.tif); removing us_noaa_conus.tif made operation(s) 'Inverse of UTM zone 13N + NAD27 to NAD83 (1) + UTM zone 13N' unavailable and PROJ silently selected helmert(x=-8, y=159, z=175); 8/8 points stayed finite with max displacement 11.990 m (mean 4.156 m) against a 1 m tolerance.",
+          "material": true,
+          "max_displacement_m": 11.989958141425001,
+          "mean_displacement_m": 4.156448759592212,
+          "n_failed": 0,
+          "n_ok": 8,
+          "n_points": 8,
+          "outcome": "shifted_fallback",
+          "p95_displacement_m": 9.830269155355195,
+          "pair_id": "us-nad27-utm13-to-nad83-utm13",
+          "pipeline_changed": true,
+          "region_id": "us-central",
+          "region_name": "US Central",
+          "selected_operation_after_removal": "helmert(x=-8, y=159, z=175)",
+          "selected_pipeline_after_removal": "proj=pipeline step inv proj=utm zone=13 ellps=clrk66 step proj=push v_3 step proj=cart ellps=clrk66 step proj=helmert x=-8 y=159 z=175 step inv proj=cart ellps=GRS80 step proj=pop v_3 step proj=utm zone=13 ellps=GRS80",
+          "selected_pipelines_after_removal": [
+            "proj=pipeline step inv proj=utm zone=13 ellps=clrk66 step proj=push v_3 step proj=cart ellps=clrk66 step proj=helmert x=-8 y=159 z=175 step inv proj=cart ellps=GRS80 step proj=pop v_3 step proj=utm zone=13 ellps=GRS80"
+          ],
+          "source_crs": "EPSG:26713",
+          "target_crs": "EPSG:26913",
+          "unavailable_operations_when_removed": [
+            "Inverse of UTM zone 13N + NAD27 to NAD83 (1) + UTM zone 13N"
+          ]
+        },
+        {
+          "baseline_operation": "hgridshift(us_noaa_conus.tif)",
+          "baseline_pipeline": "proj=pipeline step inv proj=utm zone=14 ellps=clrk66 step proj=hgridshift grids=us_noaa_conus.tif step proj=unitconvert xy_in=rad xy_out=deg",
+          "baseline_pipelines": [
+            "proj=pipeline step inv proj=utm zone=14 ellps=clrk66 step proj=hgridshift grids=us_noaa_conus.tif step proj=unitconvert xy_in=rad xy_out=deg"
+          ],
+          "explanation": "Baseline used hgridshift(us_noaa_conus.tif); removing us_noaa_conus.tif made operation(s) 'Inverse of UTM zone 14N + NAD27 to NAD83 (1) + NAD83 to WGS 84 (13)', 'Inverse of UTM zone 14N + NAD27 to NAD83 (1) + NAD83 to WGS 84 (14)', 'Inverse of UTM zone 14N + NAD27 to NAD83 (1) + NAD83 to WGS 84 (28)' and 7 more unavailable and PROJ silently selected helmert(x=-8, y=159, z=175); 8/8 points stayed finite with max displacement 4.365 m (mean 2.557 m) against a 1 m tolerance.",
+          "material": true,
+          "max_displacement_m": 4.365493268711036,
+          "mean_displacement_m": 2.556636109425978,
+          "n_failed": 0,
+          "n_ok": 8,
+          "n_points": 8,
+          "outcome": "shifted_fallback",
+          "p95_displacement_m": 4.091903524742717,
+          "pair_id": "us-nad27-utm14-to-wgs84",
+          "pipeline_changed": true,
+          "region_id": "us-central",
+          "region_name": "US Central",
+          "selected_operation_after_removal": "helmert(x=-8, y=159, z=175)",
+          "selected_pipeline_after_removal": "proj=pipeline step inv proj=utm zone=14 ellps=clrk66 step proj=push v_3 step proj=cart ellps=clrk66 step proj=helmert x=-8 y=159 z=175 step inv proj=cart ellps=WGS84 step proj=pop v_3 step proj=unitconvert xy_in=rad xy_out=deg",
+          "selected_pipelines_after_removal": [
+            "proj=pipeline step inv proj=utm zone=14 ellps=clrk66 step proj=push v_3 step proj=cart ellps=clrk66 step proj=helmert x=-8 y=159 z=175 step inv proj=cart ellps=WGS84 step proj=pop v_3 step proj=unitconvert xy_in=rad xy_out=deg"
+          ],
+          "source_crs": "EPSG:26714",
+          "target_crs": "EPSG:4326",
+          "unavailable_operations_when_removed": [
+            "Inverse of UTM zone 14N + NAD27 to NAD83 (1) + NAD83 to WGS 84 (13)",
+            "Inverse of UTM zone 14N + NAD27 to NAD83 (1) + NAD83 to WGS 84 (14)",
+            "Inverse of UTM zone 14N + NAD27 to NAD83 (1) + NAD83 to WGS 84 (28)",
+            "Inverse of UTM zone 14N + NAD27 to NAD83 (1) + NAD83 to WGS 84 (33)",
+            "Inverse of UTM zone 14N + NAD27 to NAD83 (1) + NAD83 to WGS 84 (34)",
+            "Inverse of UTM zone 14N + NAD27 to NAD83 (1) + NAD83 to WGS 84 (36)",
+            "Inverse of UTM zone 14N + NAD27 to NAD83 (1) + NAD83 to WGS 84 (38)",
+            "Inverse of UTM zone 14N + NAD27 to NAD83 (1) + NAD83 to WGS 84 (39)",
+            "Inverse of UTM zone 14N + NAD27 to NAD83 (1) + NAD83 to WGS 84 (47)",
+            "Inverse of UTM zone 14N + NAD27 to WGS 84 (79)"
+          ]
+        },
+        {
+          "baseline_operation": "hgridshift(us_noaa_conus.tif)",
+          "baseline_pipeline": "proj=pipeline step proj=unitconvert xy_in=us-ft xy_out=m step inv proj=lcc lat_0=29.6666666666667 lon_0=-100.333333333333 lat_1=30.1166666666667 lat_2=31.8833333333333 x_0=609601.219202438 y_0=0 ellps=clrk66 step proj=hgridshift grids=us_noaa_conus.tif step proj=lcc lat_0=29.6666666666667 lon_0=-100.333333333333 lat_1=31.8833333333333 lat_2=30.1166666666667 x_0=700000 y_0=3000000 ellps=GRS80",
+          "baseline_pipelines": [
+            "proj=pipeline step proj=unitconvert xy_in=us-ft xy_out=m step inv proj=lcc lat_0=29.6666666666667 lon_0=-100.333333333333 lat_1=30.1166666666667 lat_2=31.8833333333333 x_0=609601.219202438 y_0=0 ellps=clrk66 step proj=hgridshift grids=us_noaa_conus.tif step proj=lcc lat_0=29.6666666666667 lon_0=-100.333333333333 lat_1=31.8833333333333 lat_2=30.1166666666667 x_0=700000 y_0=3000000 ellps=GRS80"
+          ],
+          "explanation": "Baseline used hgridshift(us_noaa_conus.tif); removing us_noaa_conus.tif made operation(s) 'Inverse of Texas CS27 Central zone + NAD27 to NAD83 (1) + SPCS83 Texas Central zone (meter)' unavailable and PROJ silently selected helmert(x=-8, y=159, z=175); 8/8 points stayed finite with max displacement 2.539 m (mean 1.988 m) against a 1 m tolerance.",
+          "material": true,
+          "max_displacement_m": 2.5389916994250217,
+          "mean_displacement_m": 1.9879713526643799,
+          "n_failed": 0,
+          "n_ok": 8,
+          "n_points": 8,
+          "outcome": "shifted_fallback",
+          "p95_displacement_m": 2.4882187019380138,
+          "pair_id": "us-nad27-tx-central-to-nad83-tx-central",
+          "pipeline_changed": true,
+          "region_id": "us-central",
+          "region_name": "US Central",
+          "selected_operation_after_removal": "helmert(x=-8, y=159, z=175)",
+          "selected_pipeline_after_removal": "proj=pipeline step proj=unitconvert xy_in=us-ft xy_out=m step inv proj=lcc lat_0=29.6666666666667 lon_0=-100.333333333333 lat_1=30.1166666666667 lat_2=31.8833333333333 x_0=609601.219202438 y_0=0 ellps=clrk66 step proj=push v_3 step proj=cart ellps=clrk66 step proj=helmert x=-8 y=159 z=175 step inv proj=cart ellps=GRS80 step proj=pop v_3 step proj=lcc lat_0=29.6666666666667 lon_0=-100.333333333333 lat_1=31.8833333333333 lat_2=30.1166666666667 x_0=700000 y_0=3000000 ellps=GRS80",
+          "selected_pipelines_after_removal": [
+            "proj=pipeline step proj=unitconvert xy_in=us-ft xy_out=m step inv proj=lcc lat_0=29.6666666666667 lon_0=-100.333333333333 lat_1=30.1166666666667 lat_2=31.8833333333333 x_0=609601.219202438 y_0=0 ellps=clrk66 step proj=push v_3 step proj=cart ellps=clrk66 step proj=helmert x=-8 y=159 z=175 step inv proj=cart ellps=GRS80 step proj=pop v_3 step proj=lcc lat_0=29.6666666666667 lon_0=-100.333333333333 lat_1=31.8833333333333 lat_2=30.1166666666667 x_0=700000 y_0=3000000 ellps=GRS80"
+          ],
+          "source_crs": "EPSG:32039",
+          "target_crs": "EPSG:32139",
+          "unavailable_operations_when_removed": [
+            "Inverse of Texas CS27 Central zone + NAD27 to NAD83 (1) + SPCS83 Texas Central zone (meter)"
+          ]
+        },
+        {
+          "baseline_operation": "hgridshift(us_noaa_conus.tif)",
+          "baseline_pipeline": "proj=pipeline step proj=unitconvert xy_in=us-ft xy_out=m step inv proj=lcc lat_0=39.3333333333333 lon_0=-105.5 lat_1=39.7166666666667 lat_2=40.7833333333333 x_0=609601.219202438 y_0=0 ellps=clrk66 step proj=hgridshift grids=us_noaa_conus.tif step proj=lcc lat_0=39.3333333333333 lon_0=-105.5 lat_1=40.7833333333333 lat_2=39.7166666666667 x_0=914401.8289 y_0=304800.6096 ellps=GRS80",
+          "baseline_pipelines": [
+            "proj=pipeline step proj=unitconvert xy_in=us-ft xy_out=m step inv proj=lcc lat_0=39.3333333333333 lon_0=-105.5 lat_1=39.7166666666667 lat_2=40.7833333333333 x_0=609601.219202438 y_0=0 ellps=clrk66 step proj=hgridshift grids=us_noaa_conus.tif step proj=lcc lat_0=39.3333333333333 lon_0=-105.5 lat_1=40.7833333333333 lat_2=39.7166666666667 x_0=914401.8289 y_0=304800.6096 ellps=GRS80"
+          ],
+          "explanation": "Baseline used hgridshift(us_noaa_conus.tif); removing us_noaa_conus.tif made operation(s) 'Inverse of Colorado CS27 North zone + NAD27 to NAD83 (1) + SPCS83 Colorado North zone (meter)' unavailable and PROJ silently selected helmert(x=-8, y=159, z=175); 8/8 points stayed finite with max displacement 3.905 m (mean 3.042 m) against a 1 m tolerance.",
+          "material": true,
+          "max_displacement_m": 3.9054710056820663,
+          "mean_displacement_m": 3.0415518751193655,
+          "n_failed": 0,
+          "n_ok": 8,
+          "n_points": 8,
+          "outcome": "shifted_fallback",
+          "p95_displacement_m": 3.8085213947700005,
+          "pair_id": "us-nad27-co-north-to-nad83-co-north",
+          "pipeline_changed": true,
+          "region_id": "us-central",
+          "region_name": "US Central",
+          "selected_operation_after_removal": "helmert(x=-8, y=159, z=175)",
+          "selected_pipeline_after_removal": "proj=pipeline step proj=unitconvert xy_in=us-ft xy_out=m step inv proj=lcc lat_0=39.3333333333333 lon_0=-105.5 lat_1=39.7166666666667 lat_2=40.7833333333333 x_0=609601.219202438 y_0=0 ellps=clrk66 step proj=push v_3 step proj=cart ellps=clrk66 step proj=helmert x=-8 y=159 z=175 step inv proj=cart ellps=GRS80 step proj=pop v_3 step proj=lcc lat_0=39.3333333333333 lon_0=-105.5 lat_1=40.7833333333333 lat_2=39.7166666666667 x_0=914401.8289 y_0=304800.6096 ellps=GRS80",
+          "selected_pipelines_after_removal": [
+            "proj=pipeline step proj=unitconvert xy_in=us-ft xy_out=m step inv proj=lcc lat_0=39.3333333333333 lon_0=-105.5 lat_1=39.7166666666667 lat_2=40.7833333333333 x_0=609601.219202438 y_0=0 ellps=clrk66 step proj=push v_3 step proj=cart ellps=clrk66 step proj=helmert x=-8 y=159 z=175 step inv proj=cart ellps=GRS80 step proj=pop v_3 step proj=lcc lat_0=39.3333333333333 lon_0=-105.5 lat_1=40.7833333333333 lat_2=39.7166666666667 x_0=914401.8289 y_0=304800.6096 ellps=GRS80"
+          ],
+          "source_crs": "EPSG:26753",
+          "target_crs": "EPSG:26953",
+          "unavailable_operations_when_removed": [
+            "Inverse of Colorado CS27 North zone + NAD27 to NAD83 (1) + SPCS83 Colorado North zone (meter)"
+          ]
+        },
+        {
+          "baseline_operation": "inv hgridshift(us_noaa_conus.tif)",
+          "baseline_pipeline": "proj=pipeline step inv proj=utm zone=15 ellps=GRS80 step inv proj=hgridshift grids=us_noaa_conus.tif step proj=unitconvert xy_in=rad xy_out=deg",
+          "baseline_pipelines": [
+            "proj=pipeline step inv proj=utm zone=15 ellps=GRS80 step inv proj=hgridshift grids=us_noaa_conus.tif step proj=unitconvert xy_in=rad xy_out=deg"
+          ],
+          "explanation": "Baseline used inv hgridshift(us_noaa_conus.tif); removing us_noaa_conus.tif made operation(s) 'Inverse of UTM zone 15N + Inverse of NAD27 to NAD83 (1)' unavailable and PROJ silently selected helmert(x=8, y=-159, z=-175); 8/8 points stayed finite with max displacement 2.545 m (mean 2.112 m) against a 1 m tolerance.",
+          "material": true,
+          "max_displacement_m": 2.5448061764067593,
+          "mean_displacement_m": 2.111855888160825,
+          "n_failed": 0,
+          "n_ok": 8,
+          "n_points": 8,
+          "outcome": "shifted_fallback",
+          "p95_displacement_m": 2.525281458555453,
+          "pair_id": "us-nad83-utm15-to-nad27",
+          "pipeline_changed": true,
+          "region_id": "us-central",
+          "region_name": "US Central",
+          "selected_operation_after_removal": "helmert(x=8, y=-159, z=-175)",
+          "selected_pipeline_after_removal": "proj=pipeline step inv proj=utm zone=15 ellps=GRS80 step proj=push v_3 step proj=cart ellps=WGS84 step proj=helmert x=8 y=-159 z=-175 step inv proj=cart ellps=clrk66 step proj=pop v_3 step proj=unitconvert xy_in=rad xy_out=deg",
+          "selected_pipelines_after_removal": [
+            "proj=pipeline step inv proj=utm zone=15 ellps=GRS80 step proj=push v_3 step proj=cart ellps=WGS84 step proj=helmert x=8 y=-159 z=-175 step inv proj=cart ellps=clrk66 step proj=pop v_3 step proj=unitconvert xy_in=rad xy_out=deg"
+          ],
+          "source_crs": "EPSG:26915",
+          "target_crs": "EPSG:4267",
+          "unavailable_operations_when_removed": [
+            "Inverse of UTM zone 15N + Inverse of NAD27 to NAD83 (1)"
+          ]
+        },
+        {
+          "baseline_operation": "hgridshift(us_noaa_conus.tif)",
+          "baseline_pipeline": "proj=pipeline step inv proj=utm zone=16 ellps=clrk66 step proj=hgridshift grids=us_noaa_conus.tif step proj=utm zone=16 ellps=GRS80",
+          "baseline_pipelines": [
+            "proj=pipeline step inv proj=utm zone=16 ellps=clrk66 step proj=hgridshift grids=us_noaa_conus.tif step proj=utm zone=16 ellps=GRS80"
+          ],
+          "explanation": "Baseline used hgridshift(us_noaa_conus.tif); removing us_noaa_conus.tif made operation(s) 'Inverse of UTM zone 16N + NAD27 to NAD83 (1) + UTM zone 16N' unavailable and PROJ silently selected helmert(x=-8, y=160, z=176); helmert(x=-8, y=159, z=175); 8/8 points stayed finite with max displacement 7.267 m (mean 4.609 m) against a 1 m tolerance.",
+          "material": true,
+          "max_displacement_m": 7.267053566861388,
+          "mean_displacement_m": 4.609498011013362,
+          "n_failed": 0,
+          "n_ok": 8,
+          "n_points": 8,
+          "outcome": "shifted_fallback",
+          "p95_displacement_m": 6.705450913145669,
+          "pair_id": "us-nad27-utm16-to-nad83-utm16",
+          "pipeline_changed": true,
+          "region_id": "us-east",
+          "region_name": "US East",
+          "selected_operation_after_removal": "helmert(x=-8, y=160, z=176); helmert(x=-8, y=159, z=175)",
+          "selected_pipeline_after_removal": "proj=pipeline step inv proj=utm zone=16 ellps=clrk66 step proj=push v_3 step proj=cart ellps=clrk66 step proj=helmert x=-8 y=160 z=176 step inv proj=cart ellps=GRS80 step proj=pop v_3 step proj=utm zone=16 ellps=GRS80",
+          "selected_pipelines_after_removal": [
+            "proj=pipeline step inv proj=utm zone=16 ellps=clrk66 step proj=push v_3 step proj=cart ellps=clrk66 step proj=helmert x=-8 y=160 z=176 step inv proj=cart ellps=GRS80 step proj=pop v_3 step proj=utm zone=16 ellps=GRS80",
+            "proj=pipeline step inv proj=utm zone=16 ellps=clrk66 step proj=push v_3 step proj=cart ellps=clrk66 step proj=helmert x=-8 y=159 z=175 step inv proj=cart ellps=GRS80 step proj=pop v_3 step proj=utm zone=16 ellps=GRS80"
+          ],
+          "source_crs": "EPSG:26716",
+          "target_crs": "EPSG:26916",
+          "unavailable_operations_when_removed": [
+            "Inverse of UTM zone 16N + NAD27 to NAD83 (1) + UTM zone 16N"
+          ]
+        },
+        {
+          "baseline_operation": "hgridshift(us_noaa_conus.tif)",
+          "baseline_pipeline": "proj=pipeline step inv proj=utm zone=17 ellps=clrk66 step proj=hgridshift grids=us_noaa_conus.tif step proj=unitconvert xy_in=rad xy_out=deg",
+          "baseline_pipelines": [
+            "proj=pipeline step inv proj=utm zone=17 ellps=clrk66 step proj=hgridshift grids=us_noaa_conus.tif step proj=unitconvert xy_in=rad xy_out=deg"
+          ],
+          "explanation": "Baseline used hgridshift(us_noaa_conus.tif); removing us_noaa_conus.tif made operation(s) 'Inverse of UTM zone 17N + NAD27 to NAD83 (1) + NAD83 to WGS 84 (17)', 'Inverse of UTM zone 17N + NAD27 to NAD83 (1) + NAD83 to WGS 84 (18)', 'Inverse of UTM zone 17N + NAD27 to NAD83 (1) + NAD83 to WGS 84 (22)' and 8 more unavailable and PROJ silently selected helmert(x=-8, y=160, z=176); helmert(x=-22, y=160, z=190); 8/8 points stayed finite with max displacement 10.542 m (mean 4.574 m) against a 1 m tolerance.",
+          "material": true,
+          "max_displacement_m": 10.542330531504058,
+          "mean_displacement_m": 4.574479437047984,
+          "n_failed": 0,
+          "n_ok": 8,
+          "n_points": 8,
+          "outcome": "shifted_fallback",
+          "p95_displacement_m": 8.769780503729667,
+          "pair_id": "us-nad27-utm17-to-wgs84",
+          "pipeline_changed": true,
+          "region_id": "us-east",
+          "region_name": "US East",
+          "selected_operation_after_removal": "helmert(x=-8, y=160, z=176); helmert(x=-22, y=160, z=190)",
+          "selected_pipeline_after_removal": "proj=pipeline step inv proj=utm zone=17 ellps=clrk66 step proj=push v_3 step proj=cart ellps=clrk66 step proj=helmert x=-8 y=160 z=176 step inv proj=cart ellps=WGS84 step proj=pop v_3 step proj=unitconvert xy_in=rad xy_out=deg",
+          "selected_pipelines_after_removal": [
+            "proj=pipeline step inv proj=utm zone=17 ellps=clrk66 step proj=push v_3 step proj=cart ellps=clrk66 step proj=helmert x=-8 y=160 z=176 step inv proj=cart ellps=WGS84 step proj=pop v_3 step proj=unitconvert xy_in=rad xy_out=deg",
+            "proj=pipeline step inv proj=utm zone=17 ellps=clrk66 step proj=push v_3 step proj=cart ellps=clrk66 step proj=helmert x=-22 y=160 z=190 step inv proj=cart ellps=WGS84 step proj=pop v_3 step proj=unitconvert xy_in=rad xy_out=deg"
+          ],
+          "source_crs": "EPSG:26717",
+          "target_crs": "EPSG:4326",
+          "unavailable_operations_when_removed": [
+            "Inverse of UTM zone 17N + NAD27 to NAD83 (1) + NAD83 to WGS 84 (17)",
+            "Inverse of UTM zone 17N + NAD27 to NAD83 (1) + NAD83 to WGS 84 (18)",
+            "Inverse of UTM zone 17N + NAD27 to NAD83 (1) + NAD83 to WGS 84 (22)",
+            "Inverse of UTM zone 17N + NAD27 to NAD83 (1) + NAD83 to WGS 84 (24)",
+            "Inverse of UTM zone 17N + NAD27 to NAD83 (1) + NAD83 to WGS 84 (26)",
+            "Inverse of UTM zone 17N + NAD27 to NAD83 (1) + NAD83 to WGS 84 (31)",
+            "Inverse of UTM zone 17N + NAD27 to NAD83 (1) + NAD83 to WGS 84 (37)",
+            "Inverse of UTM zone 17N + NAD27 to NAD83 (1) + NAD83 to WGS 84 (40)",
+            "Inverse of UTM zone 17N + NAD27 to NAD83 (1) + NAD83 to WGS 84 (49)",
+            "Inverse of UTM zone 17N + NAD27 to NAD83 (1) + NAD83 to WGS 84 (51)",
+            "Inverse of UTM zone 17N + NAD27 to WGS 84 (79)"
+          ]
+        },
+        {
+          "baseline_operation": "hgridshift(us_noaa_conus.tif)",
+          "baseline_pipeline": "proj=pipeline step proj=unitconvert xy_in=us-ft xy_out=m step inv proj=lcc lat_0=40.5 lon_0=-74 lat_1=41.0333333333333 lat_2=40.6666666666667 x_0=304800.609601219 y_0=0 ellps=clrk66 step proj=hgridshift grids=us_noaa_conus.tif step proj=lcc lat_0=40.1666666666667 lon_0=-74 lat_1=41.0333333333333 lat_2=40.6666666666667 x_0=300000 y_0=0 ellps=GRS80 step proj=unitconvert xy_in=m xy_out=us-ft",
+          "baseline_pipelines": [
+            "proj=pipeline step proj=unitconvert xy_in=us-ft xy_out=m step inv proj=lcc lat_0=40.5 lon_0=-74 lat_1=41.0333333333333 lat_2=40.6666666666667 x_0=304800.609601219 y_0=0 ellps=clrk66 step proj=hgridshift grids=us_noaa_conus.tif step proj=lcc lat_0=40.1666666666667 lon_0=-74 lat_1=41.0333333333333 lat_2=40.6666666666667 x_0=300000 y_0=0 ellps=GRS80 step proj=unitconvert xy_in=m xy_out=us-ft"
+          ],
+          "explanation": "Baseline used hgridshift(us_noaa_conus.tif); removing us_noaa_conus.tif made operation(s) 'Inverse of New York CS27 Long Island zone + NAD27 to NAD83 (1) + SPCS83 New York Long Island zone (US survey foot)' unavailable and PROJ silently selected helmert(x=-8, y=160, z=176); 8/8 points stayed finite with max displacement 12.553 m (mean 11.762 m) against a 1 m tolerance.",
+          "material": true,
+          "max_displacement_m": 12.553337295579622,
+          "mean_displacement_m": 11.76201494687462,
+          "n_failed": 0,
+          "n_ok": 8,
+          "n_points": 8,
+          "outcome": "shifted_fallback",
+          "p95_displacement_m": 12.37837852541404,
+          "pair_id": "us-nad27-ny-li-to-nad83-ny-li",
+          "pipeline_changed": true,
+          "region_id": "us-east",
+          "region_name": "US East",
+          "selected_operation_after_removal": "helmert(x=-8, y=160, z=176)",
+          "selected_pipeline_after_removal": "proj=pipeline step proj=unitconvert xy_in=us-ft xy_out=m step inv proj=lcc lat_0=40.5 lon_0=-74 lat_1=41.0333333333333 lat_2=40.6666666666667 x_0=304800.609601219 y_0=0 ellps=clrk66 step proj=push v_3 step proj=cart ellps=clrk66 step proj=helmert x=-8 y=160 z=176 step inv proj=cart ellps=GRS80 step proj=pop v_3 step proj=lcc lat_0=40.1666666666667 lon_0=-74 lat_1=41.0333333333333 lat_2=40.6666666666667 x_0=300000 y_0=0 ellps=GRS80 step proj=unitconvert xy_in=m xy_out=us-ft",
+          "selected_pipelines_after_removal": [
+            "proj=pipeline step proj=unitconvert xy_in=us-ft xy_out=m step inv proj=lcc lat_0=40.5 lon_0=-74 lat_1=41.0333333333333 lat_2=40.6666666666667 x_0=304800.609601219 y_0=0 ellps=clrk66 step proj=push v_3 step proj=cart ellps=clrk66 step proj=helmert x=-8 y=160 z=176 step inv proj=cart ellps=GRS80 step proj=pop v_3 step proj=lcc lat_0=40.1666666666667 lon_0=-74 lat_1=41.0333333333333 lat_2=40.6666666666667 x_0=300000 y_0=0 ellps=GRS80 step proj=unitconvert xy_in=m xy_out=us-ft"
+          ],
+          "source_crs": "EPSG:32018",
+          "target_crs": "EPSG:2263",
+          "unavailable_operations_when_removed": [
+            "Inverse of New York CS27 Long Island zone + NAD27 to NAD83 (1) + SPCS83 New York Long Island zone (US survey foot)"
+          ]
+        },
+        {
+          "baseline_operation": "hgridshift(us_noaa_conus.tif)",
+          "baseline_pipeline": "proj=pipeline step proj=unitconvert xy_in=us-ft xy_out=m step inv proj=tmerc lat_0=24.3333333333333 lon_0=-81 k=0.999941177 x_0=152400.30480061 y_0=0 ellps=clrk66 step proj=hgridshift grids=us_noaa_conus.tif step proj=tmerc lat_0=24.3333333333333 lon_0=-81 k=0.999941177 x_0=200000 y_0=0 ellps=GRS80",
+          "baseline_pipelines": [
+            "proj=pipeline step proj=unitconvert xy_in=us-ft xy_out=m step inv proj=tmerc lat_0=24.3333333333333 lon_0=-81 k=0.999941177 x_0=152400.30480061 y_0=0 ellps=clrk66 step proj=hgridshift grids=us_noaa_conus.tif step proj=tmerc lat_0=24.3333333333333 lon_0=-81 k=0.999941177 x_0=200000 y_0=0 ellps=GRS80"
+          ],
+          "explanation": "Baseline used hgridshift(us_noaa_conus.tif); removing us_noaa_conus.tif made operation(s) 'Inverse of Florida CS27 East zone + NAD27 to NAD83 (1) + SPCS83 Florida East zone (meter)' unavailable and PROJ silently selected helmert(x=-8, y=160, z=176); helmert(x=2.478, y=149.752, z=197.726, rx=-0.526, ry=-0.498, rz=0.501, s=0.685); 8/8 points stayed finite with max displacement 5.694 m (mean 4.203 m) against a 1 m tolerance.",
+          "material": true,
+          "max_displacement_m": 5.693512268244796,
+          "mean_displacement_m": 4.203151454947255,
+          "n_failed": 0,
+          "n_ok": 8,
+          "n_points": 8,
+          "outcome": "shifted_fallback",
+          "p95_displacement_m": 5.6025550089801595,
+          "pair_id": "us-nad27-fl-east-to-nad83-fl-east",
+          "pipeline_changed": true,
+          "region_id": "us-east",
+          "region_name": "US East",
+          "selected_operation_after_removal": "helmert(x=-8, y=160, z=176); helmert(x=2.478, y=149.752, z=197.726, rx=-0.526, ry=-0.498, rz=0.501, s=0.685)",
+          "selected_pipeline_after_removal": "proj=pipeline step proj=unitconvert xy_in=us-ft xy_out=m step inv proj=tmerc lat_0=24.3333333333333 lon_0=-81 k=0.999941177 x_0=152400.30480061 y_0=0 ellps=clrk66 step proj=push v_3 step proj=cart ellps=clrk66 step proj=helmert x=-8 y=160 z=176 step inv proj=cart ellps=GRS80 step proj=pop v_3 step proj=tmerc lat_0=24.3333333333333 lon_0=-81 k=0.999941177 x_0=200000 y_0=0 ellps=GRS80",
+          "selected_pipelines_after_removal": [
+            "proj=pipeline step proj=unitconvert xy_in=us-ft xy_out=m step inv proj=tmerc lat_0=24.3333333333333 lon_0=-81 k=0.999941177 x_0=152400.30480061 y_0=0 ellps=clrk66 step proj=push v_3 step proj=cart ellps=clrk66 step proj=helmert x=-8 y=160 z=176 step inv proj=cart ellps=GRS80 step proj=pop v_3 step proj=tmerc lat_0=24.3333333333333 lon_0=-81 k=0.999941177 x_0=200000 y_0=0 ellps=GRS80",
+            "proj=pipeline step proj=unitconvert xy_in=us-ft xy_out=m step inv proj=tmerc lat_0=24.3333333333333 lon_0=-81 k=0.999941177 x_0=152400.30480061 y_0=0 ellps=clrk66 step proj=push v_3 step proj=cart ellps=clrk66 step proj=helmert x=2.478 y=149.752 z=197.726 rx=-0.526 ry=-0.498 rz=0.501 s=0.685 convention=coordinate_frame step inv proj=cart ellps=GRS80 step proj=pop v_3 step proj=tmerc lat_0=24.3333333333333 lon_0=-81 k=0.999941177 x_0=200000 y_0=0 ellps=GRS80"
+          ],
+          "source_crs": "EPSG:26758",
+          "target_crs": "EPSG:26958",
+          "unavailable_operations_when_removed": [
+            "Inverse of Florida CS27 East zone + NAD27 to NAD83 (1) + SPCS83 Florida East zone (meter)"
+          ]
+        },
+        {
+          "baseline_operation": "hgridshift(us_noaa_conus.tif)",
+          "baseline_pipeline": "proj=pipeline step proj=unitconvert xy_in=us-ft xy_out=m step inv proj=tmerc lat_0=36.6666666666667 lon_0=-88.3333333333333 k=0.999975 x_0=152400.30480061 y_0=0 ellps=clrk66 step proj=hgridshift grids=us_noaa_conus.tif step proj=tmerc lat_0=36.6666666666667 lon_0=-88.3333333333333 k=0.999975 x_0=300000 y_0=0 ellps=GRS80",
+          "baseline_pipelines": [
+            "proj=pipeline step proj=unitconvert xy_in=us-ft xy_out=m step inv proj=tmerc lat_0=36.6666666666667 lon_0=-88.3333333333333 k=0.999975 x_0=152400.30480061 y_0=0 ellps=clrk66 step proj=hgridshift grids=us_noaa_conus.tif step proj=tmerc lat_0=36.6666666666667 lon_0=-88.3333333333333 k=0.999975 x_0=300000 y_0=0 ellps=GRS80"
+          ],
+          "explanation": "Baseline used hgridshift(us_noaa_conus.tif); removing us_noaa_conus.tif made operation(s) 'Inverse of Illinois CS27 East zone + NAD27 to NAD83 (1) + SPCS83 Illinois East zone (meter)' unavailable and PROJ silently selected helmert(x=-8, y=160, z=176); 8/8 points stayed finite with max displacement 3.731 m (mean 2.283 m) against a 1 m tolerance.",
+          "material": true,
+          "max_displacement_m": 3.730779151946767,
+          "mean_displacement_m": 2.283260156006458,
+          "n_failed": 0,
+          "n_ok": 8,
+          "n_points": 8,
+          "outcome": "shifted_fallback",
+          "p95_displacement_m": 3.6724701096535792,
+          "pair_id": "us-nad27-il-east-to-nad83-il-east",
+          "pipeline_changed": true,
+          "region_id": "us-east",
+          "region_name": "US East",
+          "selected_operation_after_removal": "helmert(x=-8, y=160, z=176)",
+          "selected_pipeline_after_removal": "proj=pipeline step proj=unitconvert xy_in=us-ft xy_out=m step inv proj=tmerc lat_0=36.6666666666667 lon_0=-88.3333333333333 k=0.999975 x_0=152400.30480061 y_0=0 ellps=clrk66 step proj=push v_3 step proj=cart ellps=clrk66 step proj=helmert x=-8 y=160 z=176 step inv proj=cart ellps=GRS80 step proj=pop v_3 step proj=tmerc lat_0=36.6666666666667 lon_0=-88.3333333333333 k=0.999975 x_0=300000 y_0=0 ellps=GRS80",
+          "selected_pipelines_after_removal": [
+            "proj=pipeline step proj=unitconvert xy_in=us-ft xy_out=m step inv proj=tmerc lat_0=36.6666666666667 lon_0=-88.3333333333333 k=0.999975 x_0=152400.30480061 y_0=0 ellps=clrk66 step proj=push v_3 step proj=cart ellps=clrk66 step proj=helmert x=-8 y=160 z=176 step inv proj=cart ellps=GRS80 step proj=pop v_3 step proj=tmerc lat_0=36.6666666666667 lon_0=-88.3333333333333 k=0.999975 x_0=300000 y_0=0 ellps=GRS80"
+          ],
+          "source_crs": "EPSG:26771",
+          "target_crs": "EPSG:26971",
+          "unavailable_operations_when_removed": [
+            "Inverse of Illinois CS27 East zone + NAD27 to NAD83 (1) + SPCS83 Illinois East zone (meter)"
+          ]
+        },
+        {
+          "baseline_operation": "hgridshift(us_noaa_conus.tif)",
+          "baseline_pipeline": "proj=pipeline step inv proj=utm zone=19 ellps=clrk66 step proj=hgridshift grids=us_noaa_conus.tif step proj=utm zone=19 ellps=GRS80",
+          "baseline_pipelines": [
+            "proj=pipeline step inv proj=utm zone=19 ellps=clrk66 step proj=hgridshift grids=us_noaa_conus.tif step proj=utm zone=19 ellps=GRS80"
+          ],
+          "explanation": "Baseline used hgridshift(us_noaa_conus.tif); removing us_noaa_conus.tif made operation(s) 'Inverse of UTM zone 19N + NAD27 to NAD83 (1) + UTM zone 19N' unavailable and PROJ silently selected helmert(x=-8, y=160, z=176); helmert(x=-22, y=160, z=190); 8/8 points stayed finite with max displacement 18.639 m (mean 10.336 m) against a 1 m tolerance.",
+          "material": true,
+          "max_displacement_m": 18.638800280705585,
+          "mean_displacement_m": 10.335982558074473,
+          "n_failed": 0,
+          "n_ok": 8,
+          "n_points": 8,
+          "outcome": "shifted_fallback",
+          "p95_displacement_m": 18.429905690037295,
+          "pair_id": "us-nad27-utm19-to-nad83-utm19",
+          "pipeline_changed": true,
+          "region_id": "us-east",
+          "region_name": "US East",
+          "selected_operation_after_removal": "helmert(x=-8, y=160, z=176); helmert(x=-22, y=160, z=190)",
+          "selected_pipeline_after_removal": "proj=pipeline step inv proj=utm zone=19 ellps=clrk66 step proj=push v_3 step proj=cart ellps=clrk66 step proj=helmert x=-8 y=160 z=176 step inv proj=cart ellps=GRS80 step proj=pop v_3 step proj=utm zone=19 ellps=GRS80",
+          "selected_pipelines_after_removal": [
+            "proj=pipeline step inv proj=utm zone=19 ellps=clrk66 step proj=push v_3 step proj=cart ellps=clrk66 step proj=helmert x=-8 y=160 z=176 step inv proj=cart ellps=GRS80 step proj=pop v_3 step proj=utm zone=19 ellps=GRS80",
+            "proj=pipeline step inv proj=utm zone=19 ellps=clrk66 step proj=push v_3 step proj=cart ellps=clrk66 step proj=helmert x=-22 y=160 z=190 step inv proj=cart ellps=GRS80 step proj=pop v_3 step proj=utm zone=19 ellps=GRS80"
+          ],
+          "source_crs": "EPSG:26719",
+          "target_crs": "EPSG:26919",
+          "unavailable_operations_when_removed": [
+            "Inverse of UTM zone 19N + NAD27 to NAD83 (1) + UTM zone 19N"
+          ]
+        }
+      ],
+      "severity": "material",
+      "sha256": "44611d823c48e5347500ee6afe40ff33d2b88cf817bf59f705ed4a4c3bd687d7",
+      "url": "https://cdn.proj.org/us_noaa_conus.tif"
+    }
+  },
+  "environment": {
+    "network_isolation": "each configuration runs in a fresh worker subprocess with PROJ_DATA/PROJ_LIB pointing at an isolated copy, PROJ_NETWORK=OFF, and pyproj.datadir.set_data_dir(copy) verified before use",
+    "platform": "Linux x86_64",
+    "proj": "9.8.1",
+    "proj_network_enabled_in_experiments": false,
+    "pyproj": "3.8.0",
+    "python": "3.13.14"
+  },
+  "grids": [
+    {
+      "attribution": "Contains OS data (c) Crown copyright and database right 2016.",
+      "coverage": {
+        "height": 1441,
+        "lat_max": 61.0,
+        "lat_min": 48.991667,
+        "lon_max": 2.016667,
+        "lon_min": -9.0,
+        "pixel_size_lat": 0.0083333333,
+        "pixel_size_lon": 0.0166666667,
+        "source": "GeoTIFF tags 256/257/33550/33922",
+        "width": 661
+      },
+      "epsg_operations": [
+        "EPSG:7709 OSGB36 to ETRS89 (2)",
+        "EPSG:7710 OSGB36 to WGS 84 (9)"
+      ],
+      "filename": "uk_os_OSTN15_NTv2_OSGBtoETRS.tif",
+      "id": "uk_ostn15",
+      "licence": "PROJ-data uk_os_README.txt lists the 2-Clause BSD License for this converted grid; Ordnance Survey OSTN15 data is published under the Open Government Licence v3.0 (see https://cdn.proj.org/uk_os_README.txt).",
+      "sha256": "5d6ed64d2119952c4c559fa1fccbc594b6520fc3ec3ef2fc10be13202c4384fa",
+      "size_bytes": 3035814,
+      "transformation": "OSGB36 (EPSG:4277) <-> ETRS89 (EPSG:4258) horizontal grid shift (OSTN15)",
+      "url": "https://cdn.proj.org/uk_os_OSTN15_NTv2_OSGBtoETRS.tif"
+    },
+    {
+      "attribution": "Source: US NOAA National Geodetic Survey (NADCON .los/.las converted to GeoTIFF).",
+      "coverage": {
+        "height": 121,
+        "lat_max": 50.0,
+        "lat_min": 19.75,
+        "lon_max": -62.75,
+        "lon_min": -131.0,
+        "pixel_size_lat": 0.25,
+        "pixel_size_lon": 0.25,
+        "source": "GeoTIFF tags 256/257/33550/33922",
+        "width": 273
+      },
+      "epsg_operations": [
+        "EPSG:1241 NAD27 to NAD83 (1)",
+        "EPSG:15851 NAD27 to WGS 84 (79)"
+      ],
+      "filename": "us_noaa_conus.tif",
+      "id": "us_nadcon_us",
+      "licence": "Public Domain. PROJ-data us_noaa_README.txt lists Public Domain for NOAA NADCON grids (see https://cdn.proj.org/us_noaa_README.txt).",
+      "sha256": "44611d823c48e5347500ee6afe40ff33d2b88cf817bf59f705ed4a4c3bd687d7",
+      "size_bytes": 173029,
+      "transformation": "NAD27 (EPSG:4267) -> NAD83 (EPSG:4269) conterminous US grid shift (legacy NADCON)",
+      "url": "https://cdn.proj.org/us_noaa_conus.tif"
+    }
+  ],
+  "kind": "dependency-manifest",
+  "notes": [
+    "Displacement is disagreement against the baseline selected operation in this pinned pyproj/PROJ deployment; it is not an absolute surveying-accuracy measurement.",
+    "Baseline means the pyproj-bundled PROJ data directory plus the pinned grids in this catalogue. If a deployment also installs other higher-priority grids (for example NADCON5 rasters), PROJ may select different operations than the baseline used here.",
+    "Removal experiments run offline in fresh PROJ_DATA copies with PROJ_NETWORK=OFF; pyproj's default Transformer.from_crs silently selects a lower-accuracy fallback unless the application checks TransformerGroup.best_available or restricts operations."
+  ],
+  "schema_version": 1,
+  "scoring": {
+    "epsilon_m": 1e-06,
+    "tolerance_m": 1.0
+  },
+  "summary": {
+    "all_material_differences_explained": true,
+    "max_displacement_m": 18.638800280705585,
+    "max_grid_dependent_displacement_m": 18.638800280705585,
+    "n_control_rows": 26,
+    "n_failed_rows": 0,
+    "n_grid_dependent_rows": 26,
+    "n_material_rows": 26,
+    "n_pairs": 26,
+    "n_point_samples": 208,
+    "n_regions": 4,
+    "per_region": {
+      "great-britain": {
+        "grid_dependent_pairs": 7,
+        "material_pairs": 7,
+        "max_displacement_m": 5.305489630523578,
+        "pairs": 7,
+        "points": 56,
+        "region_id": "great-britain",
+        "region_name": "Great Britain"
+      },
+      "us-central": {
+        "grid_dependent_pairs": 7,
+        "material_pairs": 7,
+        "max_displacement_m": 11.989958141425001,
+        "pairs": 7,
+        "points": 56,
+        "region_id": "us-central",
+        "region_name": "US Central"
+      },
+      "us-east": {
+        "grid_dependent_pairs": 6,
+        "material_pairs": 6,
+        "max_displacement_m": 18.638800280705585,
+        "pairs": 6,
+        "points": 48,
+        "region_id": "us-east",
+        "region_name": "US East"
+      },
+      "us-west": {
+        "grid_dependent_pairs": 6,
+        "material_pairs": 6,
+        "max_displacement_m": 8.754013406969626,
+        "pairs": 6,
+        "points": 48,
+        "region_id": "us-west",
+        "region_name": "US West"
+      }
+    }
+  },
+  "tolerance_gate": {
+    "exit_code": 1,
+    "n_violations": 26,
+    "tolerance_m": 1.0,
+    "violations": [
+      {
+        "explanation": "Baseline used hgridshift(uk_os_OSTN15_NTv2_OSGBtoETRS.tif); removing uk_os_OSTN15_NTv2_OSGBtoETRS.tif made operation(s) 'OSGB36 to ETRS89 (2)' unavailable and PROJ silently selected helmert(x=446.448, y=-125.157, z=542.06, rx=0.15, ry=0.247, rz=0.842, s=-20.489); 8/8 points stayed finite with max displacement 2.300 m (mean 1.546 m) against a 1 m tolerance.",
+        "grid_filename": "uk_os_OSTN15_NTv2_OSGBtoETRS.tif",
+        "grid_id": "uk_ostn15",
+        "max_displacement_m": 2.2999879657281275,
+        "n_failed": 0,
+        "outcome": "shifted_fallback",
+        "pair_id": "gb-osgb36-to-etrs89",
+        "region_id": "great-britain",
+        "tolerance_m": 1.0
+      },
+      {
+        "explanation": "Baseline used hgridshift(uk_os_OSTN15_NTv2_OSGBtoETRS.tif); removing uk_os_OSTN15_NTv2_OSGBtoETRS.tif made operation(s) 'OSGB36 to WGS 84 (9)' unavailable and PROJ silently selected helmert(x=446.448, y=-125.157, z=542.06, rx=0.15, ry=0.247, rz=0.842, s=-20.489); 8/8 points stayed finite with max displacement 5.305 m (mean 2.016 m) against a 1 m tolerance.",
+        "grid_filename": "uk_os_OSTN15_NTv2_OSGBtoETRS.tif",
+        "grid_id": "uk_ostn15",
+        "max_displacement_m": 5.305489630523578,
+        "n_failed": 0,
+        "outcome": "shifted_fallback",
+        "pair_id": "gb-osgb36-to-wgs84",
+        "region_id": "great-britain",
+        "tolerance_m": 1.0
+      },
+      {
+        "explanation": "Baseline used hgridshift(uk_os_OSTN15_NTv2_OSGBtoETRS.tif); removing uk_os_OSTN15_NTv2_OSGBtoETRS.tif made operation(s) 'Inverse of British National Grid + OSGB36 to WGS 84 (9)' unavailable and PROJ silently selected helmert(x=446.448, y=-125.157, z=542.06, rx=0.15, ry=0.247, rz=0.842, s=-20.489); 8/8 points stayed finite with max displacement 3.043 m (mean 1.819 m) against a 1 m tolerance.",
+        "grid_filename": "uk_os_OSTN15_NTv2_OSGBtoETRS.tif",
+        "grid_id": "uk_ostn15",
+        "max_displacement_m": 3.0434763980775856,
+        "n_failed": 0,
+        "outcome": "shifted_fallback",
+        "pair_id": "gb-bng-to-wgs84",
+        "region_id": "great-britain",
+        "tolerance_m": 1.0
+      },
+      {
+        "explanation": "Baseline used hgridshift(uk_os_OSTN15_NTv2_OSGBtoETRS.tif); removing uk_os_OSTN15_NTv2_OSGBtoETRS.tif made operation(s) 'Inverse of British National Grid + OSGB36 to ETRS89 (2) + UTM zone 30N' unavailable and PROJ silently selected helmert(x=446.448, y=-125.157, z=542.06, rx=0.15, ry=0.247, rz=0.842, s=-20.489); 8/8 points stayed finite with max displacement 1.835 m (mean 1.346 m) against a 1 m tolerance.",
+        "grid_filename": "uk_os_OSTN15_NTv2_OSGBtoETRS.tif",
+        "grid_id": "uk_ostn15",
+        "max_displacement_m": 1.8349207538931451,
+        "n_failed": 0,
+        "outcome": "shifted_fallback",
+        "pair_id": "gb-bng-to-etrs89-utm30",
+        "region_id": "great-britain",
+        "tolerance_m": 1.0
+      },
+      {
+        "explanation": "Baseline used hgridshift(uk_os_OSTN15_NTv2_OSGBtoETRS.tif); removing uk_os_OSTN15_NTv2_OSGBtoETRS.tif made operation(s) 'Inverse of British National Grid + OSGB36 to WGS 84 (9) + Popular Visualisation Pseudo-Mercator' unavailable and PROJ silently selected helmert(x=446.448, y=-125.157, z=542.06, rx=0.15, ry=0.247, rz=0.842, s=-20.489); 8/8 points stayed finite with max displacement 2.636 m (mean 1.807 m) against a 1 m tolerance.",
+        "grid_filename": "uk_os_OSTN15_NTv2_OSGBtoETRS.tif",
+        "grid_id": "uk_ostn15",
+        "max_displacement_m": 2.6357340896570634,
+        "n_failed": 0,
+        "outcome": "shifted_fallback",
+        "pair_id": "gb-bng-to-webmercator",
+        "region_id": "great-britain",
+        "tolerance_m": 1.0
+      },
+      {
+        "explanation": "Baseline used inv hgridshift(uk_os_OSTN15_NTv2_OSGBtoETRS.tif); removing uk_os_OSTN15_NTv2_OSGBtoETRS.tif made operation(s) 'Inverse of OSGB36 to WGS 84 (9) + British National Grid' unavailable and PROJ silently selected inv helmert(x=446.448, y=-125.157, z=542.06, rx=0.15, ry=0.247, rz=0.842, s=-20.489); 8/8 points stayed finite with max displacement 3.654 m (mean 2.071 m) against a 1 m tolerance.",
+        "grid_filename": "uk_os_OSTN15_NTv2_OSGBtoETRS.tif",
+        "grid_id": "uk_ostn15",
+        "max_displacement_m": 3.653551107731295,
+        "n_failed": 0,
+        "outcome": "shifted_fallback",
+        "pair_id": "gb-wgs84-to-bng",
+        "region_id": "great-britain",
+        "tolerance_m": 1.0
+      },
+      {
+        "explanation": "Baseline used inv hgridshift(uk_os_OSTN15_NTv2_OSGBtoETRS.tif); removing uk_os_OSTN15_NTv2_OSGBtoETRS.tif made operation(s) 'Inverse of OSGB36 to ETRS89 (2)' unavailable and PROJ silently selected inv helmert(x=446.448, y=-125.157, z=542.06, rx=0.15, ry=0.247, rz=0.842, s=-20.489); 8/8 points stayed finite with max displacement 2.274 m (mean 1.630 m) against a 1 m tolerance.",
+        "grid_filename": "uk_os_OSTN15_NTv2_OSGBtoETRS.tif",
+        "grid_id": "uk_ostn15",
+        "max_displacement_m": 2.2741300449652706,
+        "n_failed": 0,
+        "outcome": "shifted_fallback",
+        "pair_id": "gb-etrs89-to-osgb36",
+        "region_id": "great-britain",
+        "tolerance_m": 1.0
+      },
+      {
+        "explanation": "Baseline used hgridshift(us_noaa_conus.tif); removing us_noaa_conus.tif made operation(s) 'NAD27 to NAD83 (1)' unavailable and PROJ silently selected helmert(x=-8, y=159, z=175); 8/8 points stayed finite with max displacement 8.268 m (mean 4.304 m) against a 1 m tolerance.",
+        "grid_filename": "us_noaa_conus.tif",
+        "grid_id": "us_nadcon_us",
+        "max_displacement_m": 8.268273511776263,
+        "n_failed": 0,
+        "outcome": "shifted_fallback",
+        "pair_id": "us-nad27-to-nad83",
+        "region_id": "us-west",
+        "tolerance_m": 1.0
+      },
+      {
+        "explanation": "Baseline used hgridshift(us_noaa_conus.tif); removing us_noaa_conus.tif made operation(s) 'NAD27 to WGS 84 (37)', 'NAD27 to WGS 84 (38)', 'NAD27 to WGS 84 (39)' and 39 more unavailable and PROJ silently selected helmert(x=-8, y=159, z=175); 8/8 points stayed finite with max displacement 7.970 m (mean 4.737 m) against a 1 m tolerance.",
+        "grid_filename": "us_noaa_conus.tif",
+        "grid_id": "us_nadcon_us",
+        "max_displacement_m": 7.970400980785698,
+        "n_failed": 0,
+        "outcome": "shifted_fallback",
+        "pair_id": "us-nad27-to-wgs84",
+        "region_id": "us-west",
+        "tolerance_m": 1.0
+      },
+      {
+        "explanation": "Baseline used hgridshift(us_noaa_conus.tif); removing us_noaa_conus.tif made operation(s) 'Inverse of UTM zone 10N + NAD27 to NAD83 (1) + NAD83 to WGS 84 (41)', 'Inverse of UTM zone 10N + NAD27 to NAD83 (1) + NAD83 to WGS 84 (43)', 'Inverse of UTM zone 10N + NAD27 to NAD83 (1) + NAD83 to WGS 84 (48)' and 2 more unavailable and PROJ silently selected helmert(x=-8, y=159, z=175); 8/8 points stayed finite with max displacement 7.275 m (mean 5.126 m) against a 1 m tolerance.",
+        "grid_filename": "us_noaa_conus.tif",
+        "grid_id": "us_nadcon_us",
+        "max_displacement_m": 7.275221435725279,
+        "n_failed": 0,
+        "outcome": "shifted_fallback",
+        "pair_id": "us-nad27-utm10-to-wgs84",
+        "region_id": "us-west",
+        "tolerance_m": 1.0
+      },
+      {
+        "explanation": "Baseline used hgridshift(us_noaa_conus.tif); removing us_noaa_conus.tif made operation(s) 'Inverse of UTM zone 11N + NAD27 to NAD83 (1) + UTM zone 11N' unavailable and PROJ silently selected helmert(x=-8, y=159, z=175); 8/8 points stayed finite with max displacement 6.311 m (mean 3.923 m) against a 1 m tolerance.",
+        "grid_filename": "us_noaa_conus.tif",
+        "grid_id": "us_nadcon_us",
+        "max_displacement_m": 6.310734032248554,
+        "n_failed": 0,
+        "outcome": "shifted_fallback",
+        "pair_id": "us-nad27-utm11-to-nad83-utm11",
+        "region_id": "us-west",
+        "tolerance_m": 1.0
+      },
+      {
+        "explanation": "Baseline used hgridshift(us_noaa_conus.tif); removing us_noaa_conus.tif made operation(s) 'Inverse of California CS27 zone III + NAD27 to NAD83 (1) + SPCS83 California zone 3 (US survey foot)' unavailable and PROJ silently selected helmert(x=-8, y=159, z=175); 8/8 points stayed finite with max displacement 7.056 m (mean 3.991 m) against a 1 m tolerance.",
+        "grid_filename": "us_noaa_conus.tif",
+        "grid_id": "us_nadcon_us",
+        "max_displacement_m": 7.056037598947706,
+        "n_failed": 0,
+        "outcome": "shifted_fallback",
+        "pair_id": "us-nad27-ca3-to-nad83-ca3",
+        "region_id": "us-west",
+        "tolerance_m": 1.0
+      },
+      {
+        "explanation": "Baseline used inv hgridshift(us_noaa_conus.tif); removing us_noaa_conus.tif made operation(s) 'Inverse of NAD27 to WGS 84 (37)', 'Inverse of NAD27 to WGS 84 (38)', 'Inverse of NAD27 to WGS 84 (39)' and 39 more unavailable and PROJ silently selected helmert(x=8, y=-159, z=-175); 8/8 points stayed finite with max displacement 8.754 m (mean 4.917 m) against a 1 m tolerance.",
+        "grid_filename": "us_noaa_conus.tif",
+        "grid_id": "us_nadcon_us",
+        "max_displacement_m": 8.754013406969626,
+        "n_failed": 0,
+        "outcome": "shifted_fallback",
+        "pair_id": "us-wgs84-to-nad27",
+        "region_id": "us-west",
+        "tolerance_m": 1.0
+      },
+      {
+        "explanation": "Baseline used hgridshift(us_noaa_conus.tif); removing us_noaa_conus.tif made the grid-dependent operation unavailable and PROJ silently selected helmert(x=-8, y=159, z=175); 8/8 points stayed finite with max displacement 9.641 m (mean 3.742 m) against a 1 m tolerance.",
+        "grid_filename": "us_noaa_conus.tif",
+        "grid_id": "us_nadcon_us",
+        "max_displacement_m": 9.641338384404738,
+        "n_failed": 0,
+        "outcome": "shifted_fallback",
+        "pair_id": "us-nad27-to-nad83-2011",
+        "region_id": "us-central",
+        "tolerance_m": 1.0
+      },
+      {
+        "explanation": "Baseline used hgridshift(us_noaa_conus.tif); removing us_noaa_conus.tif made operation(s) 'Inverse of UTM zone 12N + NAD27 to NAD83 (1) + UTM zone 12N' unavailable and PROJ silently selected helmert(x=-8, y=159, z=175); 8/8 points stayed finite with max displacement 5.577 m (mean 2.785 m) against a 1 m tolerance.",
+        "grid_filename": "us_noaa_conus.tif",
+        "grid_id": "us_nadcon_us",
+        "max_displacement_m": 5.576986070470493,
+        "n_failed": 0,
+        "outcome": "shifted_fallback",
+        "pair_id": "us-nad27-utm12-to-nad83-utm12",
+        "region_id": "us-central",
+        "tolerance_m": 1.0
+      },
+      {
+        "explanation": "Baseline used hgridshift(us_noaa_conus.tif); removing us_noaa_conus.tif made operation(s) 'Inverse of UTM zone 13N + NAD27 to NAD83 (1) + UTM zone 13N' unavailable and PROJ silently selected helmert(x=-8, y=159, z=175); 8/8 points stayed finite with max displacement 11.990 m (mean 4.156 m) against a 1 m tolerance.",
+        "grid_filename": "us_noaa_conus.tif",
+        "grid_id": "us_nadcon_us",
+        "max_displacement_m": 11.989958141425001,
+        "n_failed": 0,
+        "outcome": "shifted_fallback",
+        "pair_id": "us-nad27-utm13-to-nad83-utm13",
+        "region_id": "us-central",
+        "tolerance_m": 1.0
+      },
+      {
+        "explanation": "Baseline used hgridshift(us_noaa_conus.tif); removing us_noaa_conus.tif made operation(s) 'Inverse of UTM zone 14N + NAD27 to NAD83 (1) + NAD83 to WGS 84 (13)', 'Inverse of UTM zone 14N + NAD27 to NAD83 (1) + NAD83 to WGS 84 (14)', 'Inverse of UTM zone 14N + NAD27 to NAD83 (1) + NAD83 to WGS 84 (28)' and 7 more unavailable and PROJ silently selected helmert(x=-8, y=159, z=175); 8/8 points stayed finite with max displacement 4.365 m (mean 2.557 m) against a 1 m tolerance.",
+        "grid_filename": "us_noaa_conus.tif",
+        "grid_id": "us_nadcon_us",
+        "max_displacement_m": 4.365493268711036,
+        "n_failed": 0,
+        "outcome": "shifted_fallback",
+        "pair_id": "us-nad27-utm14-to-wgs84",
+        "region_id": "us-central",
+        "tolerance_m": 1.0
+      },
+      {
+        "explanation": "Baseline used hgridshift(us_noaa_conus.tif); removing us_noaa_conus.tif made operation(s) 'Inverse of Texas CS27 Central zone + NAD27 to NAD83 (1) + SPCS83 Texas Central zone (meter)' unavailable and PROJ silently selected helmert(x=-8, y=159, z=175); 8/8 points stayed finite with max displacement 2.539 m (mean 1.988 m) against a 1 m tolerance.",
+        "grid_filename": "us_noaa_conus.tif",
+        "grid_id": "us_nadcon_us",
+        "max_displacement_m": 2.5389916994250217,
+        "n_failed": 0,
+        "outcome": "shifted_fallback",
+        "pair_id": "us-nad27-tx-central-to-nad83-tx-central",
+        "region_id": "us-central",
+        "tolerance_m": 1.0
+      },
+      {
+        "explanation": "Baseline used hgridshift(us_noaa_conus.tif); removing us_noaa_conus.tif made operation(s) 'Inverse of Colorado CS27 North zone + NAD27 to NAD83 (1) + SPCS83 Colorado North zone (meter)' unavailable and PROJ silently selected helmert(x=-8, y=159, z=175); 8/8 points stayed finite with max displacement 3.905 m (mean 3.042 m) against a 1 m tolerance.",
+        "grid_filename": "us_noaa_conus.tif",
+        "grid_id": "us_nadcon_us",
+        "max_displacement_m": 3.9054710056820663,
+        "n_failed": 0,
+        "outcome": "shifted_fallback",
+        "pair_id": "us-nad27-co-north-to-nad83-co-north",
+        "region_id": "us-central",
+        "tolerance_m": 1.0
+      },
+      {
+        "explanation": "Baseline used inv hgridshift(us_noaa_conus.tif); removing us_noaa_conus.tif made operation(s) 'Inverse of UTM zone 15N + Inverse of NAD27 to NAD83 (1)' unavailable and PROJ silently selected helmert(x=8, y=-159, z=-175); 8/8 points stayed finite with max displacement 2.545 m (mean 2.112 m) against a 1 m tolerance.",
+        "grid_filename": "us_noaa_conus.tif",
+        "grid_id": "us_nadcon_us",
+        "max_displacement_m": 2.5448061764067593,
+        "n_failed": 0,
+        "outcome": "shifted_fallback",
+        "pair_id": "us-nad83-utm15-to-nad27",
+        "region_id": "us-central",
+        "tolerance_m": 1.0
+      },
+      {
+        "explanation": "Baseline used hgridshift(us_noaa_conus.tif); removing us_noaa_conus.tif made operation(s) 'Inverse of UTM zone 16N + NAD27 to NAD83 (1) + UTM zone 16N' unavailable and PROJ silently selected helmert(x=-8, y=160, z=176); helmert(x=-8, y=159, z=175); 8/8 points stayed finite with max displacement 7.267 m (mean 4.609 m) against a 1 m tolerance.",
+        "grid_filename": "us_noaa_conus.tif",
+        "grid_id": "us_nadcon_us",
+        "max_displacement_m": 7.267053566861388,
+        "n_failed": 0,
+        "outcome": "shifted_fallback",
+        "pair_id": "us-nad27-utm16-to-nad83-utm16",
+        "region_id": "us-east",
+        "tolerance_m": 1.0
+      },
+      {
+        "explanation": "Baseline used hgridshift(us_noaa_conus.tif); removing us_noaa_conus.tif made operation(s) 'Inverse of UTM zone 17N + NAD27 to NAD83 (1) + NAD83 to WGS 84 (17)', 'Inverse of UTM zone 17N + NAD27 to NAD83 (1) + NAD83 to WGS 84 (18)', 'Inverse of UTM zone 17N + NAD27 to NAD83 (1) + NAD83 to WGS 84 (22)' and 8 more unavailable and PROJ silently selected helmert(x=-8, y=160, z=176); helmert(x=-22, y=160, z=190); 8/8 points stayed finite with max displacement 10.542 m (mean 4.574 m) against a 1 m tolerance.",
+        "grid_filename": "us_noaa_conus.tif",
+        "grid_id": "us_nadcon_us",
+        "max_displacement_m": 10.542330531504058,
+        "n_failed": 0,
+        "outcome": "shifted_fallback",
+        "pair_id": "us-nad27-utm17-to-wgs84",
+        "region_id": "us-east",
+        "tolerance_m": 1.0
+      },
+      {
+        "explanation": "Baseline used hgridshift(us_noaa_conus.tif); removing us_noaa_conus.tif made operation(s) 'Inverse of New York CS27 Long Island zone + NAD27 to NAD83 (1) + SPCS83 New York Long Island zone (US survey foot)' unavailable and PROJ silently selected helmert(x=-8, y=160, z=176); 8/8 points stayed finite with max displacement 12.553 m (mean 11.762 m) against a 1 m tolerance.",
+        "grid_filename": "us_noaa_conus.tif",
+        "grid_id": "us_nadcon_us",
+        "max_displacement_m": 12.553337295579622,
+        "n_failed": 0,
+        "outcome": "shifted_fallback",
+        "pair_id": "us-nad27-ny-li-to-nad83-ny-li",
+        "region_id": "us-east",
+        "tolerance_m": 1.0
+      },
+      {
+        "explanation": "Baseline used hgridshift(us_noaa_conus.tif); removing us_noaa_conus.tif made operation(s) 'Inverse of Florida CS27 East zone + NAD27 to NAD83 (1) + SPCS83 Florida East zone (meter)' unavailable and PROJ silently selected helmert(x=-8, y=160, z=176); helmert(x=2.478, y=149.752, z=197.726, rx=-0.526, ry=-0.498, rz=0.501, s=0.685); 8/8 points stayed finite with max displacement 5.694 m (mean 4.203 m) against a 1 m tolerance.",
+        "grid_filename": "us_noaa_conus.tif",
+        "grid_id": "us_nadcon_us",
+        "max_displacement_m": 5.693512268244796,
+        "n_failed": 0,
+        "outcome": "shifted_fallback",
+        "pair_id": "us-nad27-fl-east-to-nad83-fl-east",
+        "region_id": "us-east",
+        "tolerance_m": 1.0
+      },
+      {
+        "explanation": "Baseline used hgridshift(us_noaa_conus.tif); removing us_noaa_conus.tif made operation(s) 'Inverse of Illinois CS27 East zone + NAD27 to NAD83 (1) + SPCS83 Illinois East zone (meter)' unavailable and PROJ silently selected helmert(x=-8, y=160, z=176); 8/8 points stayed finite with max displacement 3.731 m (mean 2.283 m) against a 1 m tolerance.",
+        "grid_filename": "us_noaa_conus.tif",
+        "grid_id": "us_nadcon_us",
+        "max_displacement_m": 3.730779151946767,
+        "n_failed": 0,
+        "outcome": "shifted_fallback",
+        "pair_id": "us-nad27-il-east-to-nad83-il-east",
+        "region_id": "us-east",
+        "tolerance_m": 1.0
+      },
+      {
+        "explanation": "Baseline used hgridshift(us_noaa_conus.tif); removing us_noaa_conus.tif made operation(s) 'Inverse of UTM zone 19N + NAD27 to NAD83 (1) + UTM zone 19N' unavailable and PROJ silently selected helmert(x=-8, y=160, z=176); helmert(x=-22, y=160, z=190); 8/8 points stayed finite with max displacement 18.639 m (mean 10.336 m) against a 1 m tolerance.",
+        "grid_filename": "us_noaa_conus.tif",
+        "grid_id": "us_nadcon_us",
+        "max_displacement_m": 18.638800280705585,
+        "n_failed": 0,
+        "outcome": "shifted_fallback",
+        "pair_id": "us-nad27-utm19-to-nad83-utm19",
+        "region_id": "us-east",
+        "tolerance_m": 1.0
+      }
+    ],
+    "within_tolerance": false
+  },
+  "tool": {
+    "name": "gridabsent",
+    "version": "0.1.0"
+  },
+  "unused_scenarios": []
+}
